@@ -871,7 +871,10 @@ The text for an official release would continue like ...
             <rule pattern="com.carrotsearch.sizeof.**" result="org.python.sizeof.@1"/>
             <!-- these stub jars are pre-built in https://github.com/jnr/jffi/tree/master/archive
                 and rarely if ever change -->
+            <zipfileset src="extlibs/jffi-aarch64-FreeBSD.jar"/>
             <zipfileset src="extlibs/jffi-aarch64-Linux.jar"/>
+            <zipfileset src="extlibs/jffi-aarch64-OpenBSD.jar"/>
+            <zipfileset src="extlibs/jffi-aarch64-Windows.jar"/>
             <zipfileset src="extlibs/jffi-arm-Linux.jar"/>
             <zipfileset src="extlibs/jffi-Darwin.jar"/>
             <zipfileset src="extlibs/jffi-i386-FreeBSD.jar"/>
@@ -879,13 +882,19 @@ The text for an official release would continue like ...
             <zipfileset src="extlibs/jffi-i386-OpenBSD.jar"/>
             <zipfileset src="extlibs/jffi-i386-SunOS.jar"/>
             <zipfileset src="extlibs/jffi-i386-Windows.jar"/>
+            <zipfileset src="extlibs/jffi-loongarch64-Linux.jar"/>
+            <zipfileset src="extlibs/jffi-mips64el-Linux.jar"/>
             <zipfileset src="extlibs/jffi-ppc64le-Linux.jar"/>
             <zipfileset src="extlibs/jffi-ppc-AIX.jar"/>
             <zipfileset src="extlibs/jffi-ppc-Linux.jar"/>
+            <zipfileset src="extlibs/jffi-ppc64-AIX.jar"/>
             <zipfileset src="extlibs/jffi-ppc64-Linux.jar"/>
+            <zipfileset src="extlibs/jffi-riscv64-Linux.jar"/>
             <zipfileset src="extlibs/jffi-s390x-Linux.jar"/>
             <zipfileset src="extlibs/jffi-sparc-SunOS.jar"/>
+            <zipfileset src="extlibs/jffi-sparcv9-Linux.jar"/>
             <zipfileset src="extlibs/jffi-sparcv9-SunOS.jar"/>
+            <zipfileset src="extlibs/jffi-x86_64-DragonFlyBSD.jar"/>
             <zipfileset src="extlibs/jffi-x86_64-FreeBSD.jar"/>
             <zipfileset src="extlibs/jffi-x86_64-Linux.jar"/>
             <zipfileset src="extlibs/jffi-x86_64-OpenBSD.jar"/>
