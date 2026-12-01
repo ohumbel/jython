@@ -98,9 +98,9 @@ An example ant.properties file:
         <property name="jython.major_version" value="2"/>
         <property name="jython.minor_version" value="7"/>
         <property name="jython.micro_version" value="5"/>
-        <property name="jython.release_level" value="${PY_RELEASE_LEVEL_BETA}"/>
+        <property name="jython.release_level" value="${PY_RELEASE_LEVEL_FINAL}"/>
         <!-- Zero at full release: one-up number for alpha, beta and gamma (candidate) versions. -->
-        <property name="jython.release_serial" value="2"/>
+        <property name="jython.release_serial" value="0"/>
         <!-- End of things you need to adjust when setting the version number. :) -->
     </target>
 
@@ -235,7 +235,7 @@ An example ant.properties file:
                 <file name="jnr-ffi-2.3.7.jar"/>
                 <file name="jnr-netdb-1.2.0.jar"/>
                 <file name="jnr-posix-3.2.9.jar"/>
-                <file name="jline-4.7.0.jar"/>
+                <file name="jline-4.7.1.jar"/>
                 <file name="netty-buffer-4.2.21.Final.jar"/>
                 <file name="netty-codec-base-4.2.21.Final.jar"/>
                 <file name="netty-common-4.2.21.Final.jar"/>
@@ -834,7 +834,6 @@ The text for an official release would continue like ...
         <!-- produce the big shadowed jar using jarjar -->
         <jarjar destfile="${dist.dir}/${jython.deploy.jar}" filesonly="true" update="${jar.update}">
             <zipfileset src="${dist.dir}/${jython.dev.jar}"/>
-            <!-- pin to Antlr 3 until we upgrade parsing -->
             <zipfileset src="extlibs/antlr-runtime-3.5.3.jar"/>
             <rule pattern="org.antlr.runtime.**" result="org.python.antlr.runtime.@1"/>
             <zipfileset src="extlibs/asm-9.11.1.jar" excludes="module-info.class"/>
@@ -869,43 +868,13 @@ The text for an official release would continue like ...
             <rule pattern="io.netty.**" result="org.python.netty.@1"/>
             <zipfileset src="${extlibs.dir}/java-sizeof-0.0.5.jar"/>
             <rule pattern="com.carrotsearch.sizeof.**" result="org.python.sizeof.@1"/>
-            <!-- these stub jars are pre-built in https://github.com/jnr/jffi/tree/master/archive
-                and rarely if ever change -->
-            <zipfileset src="extlibs/jffi-aarch64-FreeBSD.jar"/>
-            <zipfileset src="extlibs/jffi-aarch64-Linux.jar"/>
-            <zipfileset src="extlibs/jffi-aarch64-OpenBSD.jar"/>
-            <zipfileset src="extlibs/jffi-aarch64-Windows.jar"/>
-            <zipfileset src="extlibs/jffi-arm-Linux.jar"/>
-            <zipfileset src="extlibs/jffi-Darwin.jar"/>
-            <zipfileset src="extlibs/jffi-i386-FreeBSD.jar"/>
-            <zipfileset src="extlibs/jffi-i386-Linux.jar"/>
-            <zipfileset src="extlibs/jffi-i386-OpenBSD.jar"/>
-            <zipfileset src="extlibs/jffi-i386-SunOS.jar"/>
-            <zipfileset src="extlibs/jffi-i386-Windows.jar"/>
-            <zipfileset src="extlibs/jffi-loongarch64-Linux.jar"/>
-            <zipfileset src="extlibs/jffi-mips64el-Linux.jar"/>
-            <zipfileset src="extlibs/jffi-ppc64le-Linux.jar"/>
-            <zipfileset src="extlibs/jffi-ppc-AIX.jar"/>
-            <zipfileset src="extlibs/jffi-ppc-Linux.jar"/>
-            <zipfileset src="extlibs/jffi-ppc64-AIX.jar"/>
-            <zipfileset src="extlibs/jffi-ppc64-Linux.jar"/>
-            <zipfileset src="extlibs/jffi-riscv64-Linux.jar"/>
-            <zipfileset src="extlibs/jffi-s390x-Linux.jar"/>
-            <zipfileset src="extlibs/jffi-sparc-SunOS.jar"/>
-            <zipfileset src="extlibs/jffi-sparcv9-Linux.jar"/>
-            <zipfileset src="extlibs/jffi-sparcv9-SunOS.jar"/>
-            <zipfileset src="extlibs/jffi-x86_64-DragonFlyBSD.jar"/>
-            <zipfileset src="extlibs/jffi-x86_64-FreeBSD.jar"/>
-            <zipfileset src="extlibs/jffi-x86_64-Linux.jar"/>
-            <zipfileset src="extlibs/jffi-x86_64-OpenBSD.jar"/>
-            <zipfileset src="extlibs/jffi-x86_64-SunOS.jar"/>
-            <zipfileset src="extlibs/jffi-x86_64-Windows.jar"/>
-            <!-- remainder of JNR, JFFI -->
+            <!-- jnr / jffi: no repackage rule -->
             <zipfileset src="extlibs/jffi-1.4.7.jar"/>
-            <zipfileset src="${extlibs.dir}/jnr-constants-0.11.4.jar"/>
-            <zipfileset src="${extlibs.dir}/jnr-ffi-2.3.7.jar"/>
-            <zipfileset src="${extlibs.dir}/jnr-netdb-1.2.0.jar"/>
-            <zipfileset src="${extlibs.dir}/jnr-posix-3.2.9.jar"/>
+            <zipfileset src="extlibs/jffi-1.4.7-native.jar"/>
+            <zipfileset src="extlibs/jnr-constants-0.11.4.jar"/>
+            <zipfileset src="extlibs/jnr-ffi-2.3.7.jar"/>
+            <zipfileset src="extlibs/jnr-netdb-1.2.0.jar"/>
+            <zipfileset src="extlibs/jnr-posix-3.2.9.jar"/>
             <zipfileset src="extlibs/xercesImpl-2.12.2.jar"
                 excludes="META-INF/services/*, org/w3c/**"/>
             <rule pattern="org.apache.xml.**" result="org.python.apache.xml.@1"/>
@@ -913,7 +882,7 @@ The text for an official release would continue like ...
             <rule pattern="org.apache.wml.**" result="org.python.apache.wml.@1"/>
             <rule pattern="org.apache.html.**" result="org.python.apache.html.@1"/>
             <!-- pack jline as is: jarjar cannot handle its FFM classes -->
-            <zipfileset src="extlibs/jline-4.7.0.jar"/>
+            <zipfileset src="extlibs/jline-4.7.1.jar"/>
             <manifest>
                 <attribute name="Main-Class" value="org.python.util.jython" />
                 <attribute name="Built-By" value="${user.name}" />
