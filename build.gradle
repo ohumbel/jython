@@ -127,7 +127,7 @@ def computeVersion(String baseVersion) {
 }
 
 // update the baseVersion to your needs
-def baseVersion = '2.7.5b2'
+def baseVersion = '2.7.5'
 version = computeVersion(baseVersion)
 group = 'org.python'
 
