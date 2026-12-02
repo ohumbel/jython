@@ -43,14 +43,58 @@ class VersionMatchingAntTaskTest {
     void testParseGradleAretfacts() throws IOException {
         Set<String> gradleArtefacts = task.parseGradleArtefacts();
         assertNotNull(gradleArtefacts);
-        assertEquals(20, gradleArtefacts.size());
+        assertEquals(21, gradleArtefacts.size());
     }
 
     @Test
     void testParseAntArtefacts() throws IOException {
+        // these are live artefacts - replace when upgrading
+        Set<String> expectedAntArtefacts = Set.of(//
+                        "ant-1.10.18.jar", //
+                        "antlr-complete-3.5.3.jar", //
+                        "antlr-runtime-3.5.3.jar", //
+                        "asm-9.11.1.jar", //
+                        "asm-commons-9.11.1.jar", //
+                        "asm-util-9.11.1.jar", //
+                        "bcpkix-jdk18on-1.87.jar", //
+                        "bcprov-jdk18on-1.87.jar", //
+                        "commons-compress-1.28.0.jar", //
+                        "commons-io-2.22.0.jar", //
+                        "failureaccess-1.0.3.jar", //
+                        "guava-33.8.0-jre.jar", //
+                        "icu4j-79.1.jar", //
+                        "jakarta.servlet-api-6.1.0.jar", //
+                        "java-sizeof-0.0.5.jar", //
+                        "jdbc-15.0.1.4.jar", //
+                        "jffi-1.4.7-native.jar", //
+                        "jffi-1.4.7.jar", //
+                        "jline-4.7.1.jar", //
+                        "jnr-constants-0.11.4.jar", //
+                        "jnr-ffi-2.3.7.jar", //
+                        "jnr-netdb-1.2.0.jar", //
+                        "jnr-posix-3.2.9.jar", //
+                        "junit-jupiter-6.1.3.jar", //
+                        "junit-jupiter-api-6.1.3.jar", //
+                        "junit-jupiter-engine-6.1.3.jar", //
+                        "junit-jupiter-params-6.1.3.jar", //
+                        "junit-platform-commons-6.1.3.jar", //
+                        "junit-platform-engine-6.1.3.jar", //
+                        "junit-platform-launcher-6.1.3.jar", //
+                        "mysql-connector-j-9.7.0.jar", //
+                        "netty-buffer-4.2.21.Final.jar", //
+                        "netty-codec-base-4.2.21.Final.jar", //
+                        "netty-common-4.2.21.Final.jar", //
+                        "netty-handler-4.2.21.Final.jar", //
+                        "netty-resolver-4.2.21.Final.jar", //
+                        "netty-transport-4.2.21.Final.jar", //
+                        "netty-transport-native-unix-common-4.2.21.Final.jar", //
+                        "ojdbc8-23.26.4.0.0.jar", //
+                        "opentest4j-1.3.0.jar", //
+                        "postgresql-42.7.13.jar", //
+                        "xercesImpl-2.12.2.jar");
         Set<String> antArtefacts = task.parseAntArtefacts();
-        assertNotNull(antArtefacts);
-        assertEquals(39, antArtefacts.size());
+        assertEquals(expectedAntArtefacts, antArtefacts);
+
     }
 
     @Test
@@ -91,7 +135,8 @@ class VersionMatchingAntTaskTest {
         assertEquals(List.of("jakarta.servlet-api-6.1.0.jar"),
                         calculateGradleArtefacts("rev_jakarta_servlet_api", "6.1.0"));
         assertEquals(List.of("java-sizeof-0.1.2.jar"), calculateGradleArtefacts("rev_java_sizeof", "0.1.2"));
-        assertEquals(List.of("jffi-1.3.15.jar"), calculateGradleArtefacts("rev_jffi", "1.3.15"));
+        assertEquals(List.of("jffi-1.3.15.jar", "jffi-1.3.15-native.jar"),
+                        calculateGradleArtefacts("rev_jffi", "1.3.15"));
         assertEquals(List.of("jline-3.30.4.jar"), calculateGradleArtefacts("rev_jline", "3.30.4"));
         assertEquals(List.of("jnr-constants-0.10.4.jar"), calculateGradleArtefacts("rev_jnr_constants", "0.10.4"));
         assertEquals(List.of("jnr-ffi-2.2.19.jar"), calculateGradleArtefacts("rev_jnr_ffi", "2.2.19"));

@@ -31,7 +31,7 @@ public class VersionMatchingAntTask extends Task {
         ARTEFACT_NAME_FORMATS.put("rev_informix", List.of("jdbc-%s.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_jakarta_servlet_api", List.of("jakarta.servlet-api-%s.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_java_sizeof", List.of("java-sizeof-%s.jar"));
-        ARTEFACT_NAME_FORMATS.put("rev_jffi", List.of("jffi-%s.jar"));
+        ARTEFACT_NAME_FORMATS.put("rev_jffi", List.of("jffi-%s.jar", "jffi-%s-native.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_jline", List.of("jline-%s.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_jnr_constants", List.of("jnr-constants-%s.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_jnr_ffi", List.of("jnr-ffi-%s.jar"));
@@ -122,9 +122,15 @@ public class VersionMatchingAntTask extends Task {
 
     private static void addAntArtefact(String line, Set<String> artefacts) {
         line = line.trim();
-        if (line.startsWith("<file name=\"") && line.contains(".jar\"")) {
-            int quoteIndex = line.indexOf('"');
-            artefacts.add(line.substring(quoteIndex + 1, line.indexOf('"', quoteIndex + 1)));
+        if (line.contains(".jar\"")) {
+            if (line.startsWith("<file name=\"")) {
+                int quoteIndex = line.indexOf('"');
+                artefacts.add(line.substring(quoteIndex + 1, line.indexOf('"', quoteIndex + 2)));
+            }
+            String zipfileStart = "<zipfileset src=\"extlibs/";
+            if (line.startsWith(zipfileStart)) {
+                artefacts.add(line.substring(zipfileStart.length(), line.indexOf('"', zipfileStart.length() + 1)));
+            }
         }
     }
 
