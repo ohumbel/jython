@@ -47,7 +47,7 @@ class VersionMatchingAntTaskTest {
     void testParseGradleAretfacts() throws IOException {
         Set<String> gradleArtefacts = task.parseGradleArtefacts();
         assertNotNull(gradleArtefacts);
-        assertEquals(21, gradleArtefacts.size());
+        assertEquals(22, gradleArtefacts.size());
     }
 
     @Test
@@ -134,20 +134,23 @@ class VersionMatchingAntTaskTest {
     private static Stream<Arguments> provideGradleArtefacts() {
         return Stream.of( //
                         Arguments.of("rev_ant", "1.10.15.Test", List.of("ant-1.10.15.Test.jar")), //
-                        Arguments.of("rev_antlr", "5.4.3.Test", List.of("antlr-complete-5.4.3.Test.jar")), // 
+                        Arguments.of("rev_antlr", "5.4.3.Test",
+                                        List.of("antlr-complete-5.4.3.Test.jar", "antlr-runtime-5.4.3.Test.jar")), //
                         Arguments.of("rev_asm", "9.8.7.Test", List.of("asm-9.8.7.Test.jar")), //
                         Arguments.of("rev_bouncycastle", "8.7.6.Test", List.of("bcpkix-jdk18on-8.7.6.Test.jar")), //
-                        Arguments.of( "rev_commons_compress", "78.1.Test",List.of("commons-compress-78.1.Test.jar")), //
-                        Arguments.of( "rev_commons_io", "1.2.3.4.Test", List.of("commons-io-1.2.3.4.Test.jar")), //
-                        Arguments.of( "rev_commons_io", "1.2.3.4.Test", List.of("commons-io-1.2.3.4.Test.jar")), //
-                        Arguments.of("rev_guava", "33.3.3-jre.Test", List.of("guava-33.3.3-jre.Test.jar") ), //
-                        Arguments.of("rev_icu4j", "78.7.Test", List.of("icu4j-78.7.Test.jar") ), //
-                        Arguments.of("rev_informix", "15.3.2.1.Test", List.of("jdbc-15.3.2.1.Test.jar") ), //
-                        Arguments.of("rev_jakarta_servlet_api", "6.1.0.Test", List.of("jakarta.servlet-api-6.1.0.Test.jar") ), //
-                        Arguments.of("rev_java_sizeof", "0.1.2.Test", List.of("java-sizeof-0.1.2.Test.jar") ), //
-                        Arguments.of("rev_jffi", "1.3.15.Test", List.of("jffi-1.3.15.Test.jar", "jffi-1.3.15.Test-native.jar") ), //
-                        Arguments.of("rev_jline", "3.30.4.Test", List.of("jline-3.30.4.Test.jar") ), //
-                        Arguments.of("rev_jnr_constants", "0.10.4.Test", List.of("jnr-constants-0.10.4.Test.jar") ), //
+                        Arguments.of("rev_commons_compress", "78.1.Test", List.of("commons-compress-78.1.Test.jar")), //
+                        Arguments.of("rev_commons_io", "1.2.3.4.Test", List.of("commons-io-1.2.3.4.Test.jar")), //
+                        Arguments.of("rev_commons_io", "1.2.3.4.Test", List.of("commons-io-1.2.3.4.Test.jar")), //
+                        Arguments.of("rev_guava", "33.3.3-jre.Test", List.of("guava-33.3.3-jre.Test.jar")), //
+                        Arguments.of("rev_icu4j", "78.7.Test", List.of("icu4j-78.7.Test.jar")), //
+                        Arguments.of("rev_informix", "15.3.2.1.Test", List.of("jdbc-15.3.2.1.Test.jar")), //
+                        Arguments.of("rev_jakarta_servlet_api", "6.1.0.Test",
+                                        List.of("jakarta.servlet-api-6.1.0.Test.jar")), //
+                        Arguments.of("rev_java_sizeof", "0.1.2.Test", List.of("java-sizeof-0.1.2.Test.jar")), //
+                        Arguments.of("rev_jffi", "1.3.15.Test",
+                                        List.of("jffi-1.3.15.Test.jar", "jffi-1.3.15.Test-native.jar")), //
+                        Arguments.of("rev_jline", "3.30.4.Test", List.of("jline-3.30.4.Test.jar")), //
+                        Arguments.of("rev_jnr_constants", "0.10.4.Test", List.of("jnr-constants-0.10.4.Test.jar")), //
                         Arguments.of("rev_jnr_ffi", "2.2.19.Test", List.of("jnr-ffi-2.2.19.Test.jar")), //
                         Arguments.of("rev_jnr_netdb", "1.2.3.Test", List.of("jnr-netdb-1.2.3.Test.jar")), //
                         Arguments.of("rev_jnr_posix", "3.1.22.Test", List.of("jnr-posix-3.1.22.Test.jar")), //
