@@ -38,7 +38,12 @@ public class VersionMatchingAntTask extends Task {
         ARTEFACT_NAME_FORMATS.put("rev_jnr_ffi", List.of("jnr-ffi-%s.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_jnr_netdb", List.of("jnr-netdb-%s.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_jnr_posix", List.of("jnr-posix-%s.jar"));
-        ARTEFACT_NAME_FORMATS.put("rev_junit", List.of("junit-jupiter-%s.jar"));
+        // ATTN: opentest4j has a fixed version
+        ARTEFACT_NAME_FORMATS.put("rev_junit",
+                        List.of("junit-jupiter-%s.jar", "junit-jupiter-api-%s.jar", "junit-jupiter-engine-%s.jar",
+                                        "junit-jupiter-params-%s.jar", "junit-platform-commons-%s.jar",
+                                        "junit-platform-engine-%s.jar", "junit-platform-launcher-%s.jar",
+                                        "opentest4j-1.3.0.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_netty", List.of("netty-buffer-%s.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_oracle", List.of("ojdbc8-%s.jar"));
     }

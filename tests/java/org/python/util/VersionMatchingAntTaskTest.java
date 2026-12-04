@@ -47,7 +47,7 @@ class VersionMatchingAntTaskTest {
     void testParseGradleAretfacts() throws IOException {
         Set<String> gradleArtefacts = task.parseGradleArtefacts();
         assertNotNull(gradleArtefacts);
-        assertEquals(26, gradleArtefacts.size());
+        assertEquals(33, gradleArtefacts.size());
     }
 
     @Test
@@ -157,7 +157,11 @@ class VersionMatchingAntTaskTest {
                         Arguments.of("rev_jnr_ffi", "2.2.19.Test", List.of("jnr-ffi-2.2.19.Test.jar")), //
                         Arguments.of("rev_jnr_netdb", "1.2.3.Test", List.of("jnr-netdb-1.2.3.Test.jar")), //
                         Arguments.of("rev_jnr_posix", "3.1.22.Test", List.of("jnr-posix-3.1.22.Test.jar")), //
-                        Arguments.of("rev_junit", "6.1.3.Test", List.of("junit-jupiter-6.1.3.Test.jar")), //
+                        Arguments.of("rev_junit", "6.1.3.Test", List.of("junit-jupiter-6.1.3.Test.jar",
+                                        "junit-jupiter-api-6.1.3.Test.jar", "junit-jupiter-engine-6.1.3.Test.jar",
+                                        "junit-jupiter-params-6.1.3.Test.jar", "junit-platform-commons-6.1.3.Test.jar",
+                                        "junit-platform-engine-6.1.3.Test.jar",
+                                        "junit-platform-launcher-6.1.3.Test.jar", "opentest4j-1.3.0.jar")), //
                         Arguments.of("rev_netty", "5.4.3.Final.Test", List.of("netty-buffer-5.4.3.Final.Test.jar")), //
                         Arguments.of("rev_oracle", "23.26.1.2.3.Test", List.of("ojdbc8-23.26.1.2.3.Test.jar")) //
         );
