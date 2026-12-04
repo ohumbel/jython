@@ -22,7 +22,7 @@ public class VersionMatchingAntTask extends Task {
         ARTEFACT_NAME_FORMATS = new HashMap<>();
         ARTEFACT_NAME_FORMATS.put("rev_ant", List.of("ant-%s.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_antlr", List.of("antlr-complete-%s.jar", "antlr-runtime-%s.jar"));
-        ARTEFACT_NAME_FORMATS.put("rev_asm", List.of("asm-%s.jar"));
+        ARTEFACT_NAME_FORMATS.put("rev_asm", List.of("asm-%s.jar", "asm-commons-%s.jar", "asm-util-%s.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_bouncycastle", List.of("bcpkix-jdk18on-%s.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_commons_compress", List.of("commons-compress-%s.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_commons_io", List.of("commons-io-%s.jar"));

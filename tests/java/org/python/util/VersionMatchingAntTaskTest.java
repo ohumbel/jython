@@ -47,7 +47,7 @@ class VersionMatchingAntTaskTest {
     void testParseGradleAretfacts() throws IOException {
         Set<String> gradleArtefacts = task.parseGradleArtefacts();
         assertNotNull(gradleArtefacts);
-        assertEquals(22, gradleArtefacts.size());
+        assertEquals(24, gradleArtefacts.size());
     }
 
     @Test
@@ -136,7 +136,9 @@ class VersionMatchingAntTaskTest {
                         Arguments.of("rev_ant", "1.10.15.Test", List.of("ant-1.10.15.Test.jar")), //
                         Arguments.of("rev_antlr", "5.4.3.Test",
                                         List.of("antlr-complete-5.4.3.Test.jar", "antlr-runtime-5.4.3.Test.jar")), //
-                        Arguments.of("rev_asm", "9.8.7.Test", List.of("asm-9.8.7.Test.jar")), //
+                        Arguments.of("rev_asm", "9.8.7.Test",
+                                        List.of("asm-9.8.7.Test.jar", "asm-commons-9.8.7.Test.jar",
+                                                        "asm-util-9.8.7.Test.jar")), //
                         Arguments.of("rev_bouncycastle", "8.7.6.Test", List.of("bcpkix-jdk18on-8.7.6.Test.jar")), //
                         Arguments.of("rev_commons_compress", "78.1.Test", List.of("commons-compress-78.1.Test.jar")), //
                         Arguments.of("rev_commons_io", "1.2.3.4.Test", List.of("commons-io-1.2.3.4.Test.jar")), //
