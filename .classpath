@@ -24,7 +24,6 @@
     <classpathentry kind="lib" path="extlibs/icu4j-79.1.jar"/>
     <classpathentry kind="lib" path="extlibs/jakarta.servlet-api-6.1.0.jar"/>
     <classpathentry kind="lib" path="extlibs/jarjar-1.18.1.jar"/>
-    <classpathentry kind="lib" path="extlibs/jarjar-1.7.2.jar"/>
     <classpathentry kind="lib" path="extlibs/java-sizeof-0.0.5.jar"/>
     <classpathentry kind="lib" path="extlibs/jdbc-15.0.1.4.jar"/>
     <classpathentry kind="lib" path="extlibs/jffi-1.4.7.jar"/>
