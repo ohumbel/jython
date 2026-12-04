@@ -26,7 +26,8 @@ public class VersionMatchingAntTask extends Task {
         ARTEFACT_NAME_FORMATS.put("rev_bouncycastle", List.of("bcpkix-jdk18on-%s.jar", "bcprov-jdk18on-%s.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_commons_compress", List.of("commons-compress-%s.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_commons_io", List.of("commons-io-%s.jar"));
-        ARTEFACT_NAME_FORMATS.put("rev_guava", List.of("guava-%s.jar"));
+        // ATTN: failureaccess is related to google, but has a fixed version
+        ARTEFACT_NAME_FORMATS.put("rev_guava", List.of("guava-%s.jar", "failureaccess-1.0.3.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_icu4j", List.of("icu4j-%s.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_informix", List.of("jdbc-%s.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_jakarta_servlet_api", List.of("jakarta.servlet-api-%s.jar"));
