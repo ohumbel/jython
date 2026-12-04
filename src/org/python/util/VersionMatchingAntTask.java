@@ -21,13 +21,22 @@ public class VersionMatchingAntTask extends Task {
     static {
         ARTEFACT_NAME_FORMATS = new HashMap<>();
         ARTEFACT_NAME_FORMATS.put("rev_ant", List.of("ant-%s.jar"));
-        ARTEFACT_NAME_FORMATS.put("rev_antlr", List.of("antlr-complete-%s.jar", "antlr-runtime-%s.jar"));
-        ARTEFACT_NAME_FORMATS.put("rev_asm", List.of("asm-%s.jar", "asm-commons-%s.jar", "asm-util-%s.jar"));
-        ARTEFACT_NAME_FORMATS.put("rev_bouncycastle", List.of("bcpkix-jdk18on-%s.jar", "bcprov-jdk18on-%s.jar"));
+        ARTEFACT_NAME_FORMATS.put("rev_antlr", //
+                        List.of("antlr-complete-%s.jar", //
+                                        "antlr-runtime-%s.jar"));
+        ARTEFACT_NAME_FORMATS.put("rev_asm", //
+                        List.of("asm-%s.jar", //
+                                        "asm-commons-%s.jar", //
+                                        "asm-util-%s.jar"));
+        ARTEFACT_NAME_FORMATS.put("rev_bouncycastle", //
+                        List.of("bcpkix-jdk18on-%s.jar", //
+                                        "bcprov-jdk18on-%s.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_commons_compress", List.of("commons-compress-%s.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_commons_io", List.of("commons-io-%s.jar"));
         // ATTN: failureaccess is related to google, but has a fixed version
-        ARTEFACT_NAME_FORMATS.put("rev_guava", List.of("guava-%s.jar", "failureaccess-1.0.3.jar"));
+        ARTEFACT_NAME_FORMATS.put("rev_guava", //
+                        List.of("guava-%s.jar", //
+                                        "failureaccess-1.0.3.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_icu4j", List.of("icu4j-%s.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_informix", List.of("jdbc-%s.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_jakarta_servlet_api", List.of("jakarta.servlet-api-%s.jar"));
@@ -39,12 +48,23 @@ public class VersionMatchingAntTask extends Task {
         ARTEFACT_NAME_FORMATS.put("rev_jnr_netdb", List.of("jnr-netdb-%s.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_jnr_posix", List.of("jnr-posix-%s.jar"));
         // ATTN: opentest4j has a fixed version
-        ARTEFACT_NAME_FORMATS.put("rev_junit",
-                        List.of("junit-jupiter-%s.jar", "junit-jupiter-api-%s.jar", "junit-jupiter-engine-%s.jar",
-                                        "junit-jupiter-params-%s.jar", "junit-platform-commons-%s.jar",
-                                        "junit-platform-engine-%s.jar", "junit-platform-launcher-%s.jar",
+        ARTEFACT_NAME_FORMATS.put("rev_junit", //
+                        List.of("junit-jupiter-%s.jar", //
+                                        "junit-jupiter-api-%s.jar", //
+                                        "junit-jupiter-engine-%s.jar", //
+                                        "junit-jupiter-params-%s.jar", //
+                                        "junit-platform-commons-%s.jar", //
+                                        "junit-platform-engine-%s.jar", //
+                                        "junit-platform-launcher-%s.jar", //
                                         "opentest4j-1.3.0.jar"));
-        ARTEFACT_NAME_FORMATS.put("rev_netty", List.of("netty-buffer-%s.jar"));
+        ARTEFACT_NAME_FORMATS.put("rev_netty", //
+                        List.of("netty-buffer-%s.jar", //
+                                        "netty-codec-base-%s.jar", //
+                                        "netty-common-%s.jar", //
+                                        "netty-handler-%s.jar", //
+                                        "netty-resolver-%s.jar", //
+                                        "netty-transport-%s.jar", //
+                                        "netty-transport-native-unix-common-%s.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_oracle", List.of("ojdbc8-%s.jar"));
     }
 
