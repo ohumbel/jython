@@ -161,7 +161,8 @@ public class VersionMatchingAntTask extends Task {
              }
             String zipfileStart = "<zipfileset src=\"extlibs/";
             if (line.startsWith(zipfileStart)) {
-                artefacts.add(line.substring(zipfileStart.length(), line.indexOf('"', zipfileStart.length() + 1)));
+                int startIndex = zipfileStart.length();
+                artefacts.add(line.substring(startIndex, line.indexOf('"', startIndex + 1)));
             }
         }
     }
