@@ -53,7 +53,7 @@ class VersionMatchingAntTaskTest {
     void testParseGradleAretfacts() throws IOException {
         Set<String> gradleArtefacts = task.parseGradleArtefacts();
         assertNotNull(gradleArtefacts);
-        assertEquals(39, gradleArtefacts.size());
+        assertEquals(41, gradleArtefacts.size());
     }
 
     @Test
@@ -61,6 +61,7 @@ class VersionMatchingAntTaskTest {
         // these are live artefacts - replace when upgrading
         Set<String> expectedAntArtefacts = Set.of(//
                         "ant-1.10.18.jar", //
+                        "ant-jarjar-1.18.1.jar", // "
                         "antlr-complete-3.5.3.jar", //
                         "antlr-runtime-3.5.3.jar", //
                         "asm-9.11.1.jar", //
@@ -74,6 +75,7 @@ class VersionMatchingAntTaskTest {
                         "guava-33.8.0-jre.jar", //
                         "icu4j-79.1.jar", //
                         "jakarta.servlet-api-6.1.0.jar", //
+                        "jarjar-1.18.1.jar", //
                         "java-sizeof-0.0.5.jar", //
                         "jdbc-15.0.1.4.jar", //
                         "jffi-1.4.7-native.jar", //
@@ -136,6 +138,10 @@ class VersionMatchingAntTaskTest {
         checkAntArtefact(antArtefact, antArtefacts);
     }
 
+    private static Stream<Arguments> provideAntArtefacts() throws IOException {
+        return antArtefacts.stream().sorted().map(a -> Arguments.of(a));
+    }
+
     @ParameterizedTest
     @MethodSource("provideMissingAntArtefacts")
     void testCheckAntArtefactMissingVersion(String missingAntArtefact) throws IOException {
@@ -143,7 +149,14 @@ class VersionMatchingAntTaskTest {
             checkAntArtefact(missingAntArtefact, antArtefacts);
         } catch (BuildException be) {
             assertEquals(String.format("Gradle artefact '%s' is missing from build.xml. " + //
-                            "Please synchronize extlibs and build.xml with libs.versions.toml.", missingAntArtefact),
+                            "Please synchronize extlibs and build.xml with libs.versions.toml.", //
+                            missingAntArtefact), //
+                            be.getMessage());
+        }
+    }
+
+    private static Stream<Arguments> provideMissingAntArtefacts() throws IOException {
+        return antArtefacts.stream().sorted().map(a -> Arguments.of(a.substring(0, a.length() - 4) + ".999.jar"));
     }
 
     @ParameterizedTest
@@ -218,14 +231,6 @@ class VersionMatchingAntTaskTest {
             assertEquals("Gradle artefact 'icu4j-78.1.Test.jar' is missing from build.xml. Please synchronize extlibs and build.xml with libs.versions.toml.",
                             be.getMessage());
         }
-    }
-
-    private static Stream<Arguments> provideAntArtefacts() throws IOException {
-        return antArtefacts.stream().sorted().map(a -> Arguments.of(a));
-    }
-
-    private static Stream<Arguments> provideMissingAntArtefacts() throws IOException {
-        return antArtefacts.stream().sorted().map(a -> Arguments.of(a.substring(0, a.length() - 4) + ".999.jar"));
     }
 
     private void setLocationToBuildXml() throws URISyntaxException {

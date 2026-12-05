@@ -41,7 +41,7 @@ public class VersionMatchingAntTask extends Task {
         ARTEFACT_NAME_FORMATS.put("rev_informix", List.of("jdbc-%s.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_jakarta_servlet_api", List.of("jakarta.servlet-api-%s.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_java_sizeof", List.of("java-sizeof-%s.jar"));
-        ARTEFACT_NAME_FORMATS.put("rev_jarjar", "ant-jarjar-%s.jar", "jarjar-%s.jar");
+        ARTEFACT_NAME_FORMATS.put("rev_jarjar", List.of("ant-jarjar-%s.jar", "jarjar-%s.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_jffi", List.of("jffi-%s.jar", "jffi-%s-native.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_jline", List.of("jline-%s.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_jnr_constants", List.of("jnr-constants-%s.jar"));
