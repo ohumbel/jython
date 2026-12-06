@@ -834,6 +834,7 @@ The text for an official release would continue like ...
         <!-- produce the big shadowed jar using jarjar -->
         <jarjar destfile="${dist.dir}/${jython.deploy.jar}" filesonly="true" update="${jar.update}">
             <zipfileset src="${dist.dir}/${jython.dev.jar}"/>
+            <!-- this is the initial jar - no direct repackaging rules -->
             <zipfileset src="extlibs/antlr-runtime-3.5.3.jar"/>
             <rule pattern="org.antlr.runtime.**" result="org.python.antlr.runtime.@1"/>
             <zipfileset src="extlibs/asm-9.11.1.jar" excludes="module-info.class"/>
@@ -848,35 +849,30 @@ The text for an official release would continue like ...
             <zipfileset src="extlibs/commons-io-2.22.0.jar" excludes="META-INF/versions/9/module-info.class"/>
             <rule pattern="org.apache.commons.io.**" result="org.python.apache.commons.io.@1"/>
             <zipfileset src="extlibs/failureaccess-1.0.3.jar" excludes="META-INF/**"/>
+            <!-- the com.google repackage rule also applies for failuraccess -->
             <zipfileset src="extlibs/guava-33.8.0-jre.jar" excludes="META-INF/**"/>
             <rule pattern="com.google.**" result="org.python.google.@1"/>
             <zipfileset src="extlibs/icu4j-79.1.jar"/>
             <rule pattern="com.ibm.icu.**" result="org.python.icu.@1"/>
             <zipfileset src="extlibs/netty-buffer-4.2.21.Final.jar" excludes="META-INF/**"/>
-            <rule pattern="io.netty.**" result="org.python.netty.@1"/>
             <zipfileset src="extlibs/netty-codec-base-4.2.21.Final.jar" excludes="META-INF/**"/>
-            <rule pattern="io.netty.**" result="org.python.netty.@1"/>
             <zipfileset src="extlibs/netty-common-4.2.21.Final.jar" excludes="META-INF/**"/>
-            <rule pattern="io.netty.**" result="org.python.netty.@1"/>
             <zipfileset src="extlibs/netty-handler-4.2.21.Final.jar" excludes="META-INF/**"/>
-            <rule pattern="io.netty.**" result="org.python.netty.@1"/>
             <zipfileset src="extlibs/netty-resolver-4.2.21.Final.jar" excludes="META-INF/**"/>
-            <rule pattern="io.netty.**" result="org.python.netty.@1"/>
             <zipfileset src="extlibs/netty-transport-4.2.21.Final.jar" excludes="META-INF/**"/>
-            <rule pattern="io.netty.**" result="org.python.netty.@1"/>
             <zipfileset src="extlibs/netty-transport-native-unix-common-4.2.21.Final.jar" excludes="META-INF/**"/>
+            <!-- this repackage rule applies for every netty jar -->
             <rule pattern="io.netty.**" result="org.python.netty.@1"/>
-            <zipfileset src="${extlibs.dir}/java-sizeof-0.0.5.jar"/>
+            <zipfileset src="extlibs/java-sizeof-0.0.5.jar"/>
             <rule pattern="com.carrotsearch.sizeof.**" result="org.python.sizeof.@1"/>
-            <!-- jnr / jffi: no repackage rule -->
+            <!-- jnr / jffi: no repackage rules -->
             <zipfileset src="extlibs/jffi-1.4.7.jar"/>
             <zipfileset src="extlibs/jffi-1.4.7-native.jar"/>
             <zipfileset src="extlibs/jnr-constants-0.11.4.jar"/>
             <zipfileset src="extlibs/jnr-ffi-2.3.7.jar"/>
             <zipfileset src="extlibs/jnr-netdb-1.2.0.jar"/>
             <zipfileset src="extlibs/jnr-posix-3.2.9.jar"/>
-            <zipfileset src="extlibs/xercesImpl-2.12.2.jar"
-                excludes="META-INF/services/*, org/w3c/**"/>
+            <zipfileset src="extlibs/xercesImpl-2.12.2.jar" excludes="META-INF/services/*, org/w3c/**"/>
             <rule pattern="org.apache.xml.**" result="org.python.apache.xml.@1"/>
             <rule pattern="org.apache.xerces.**" result="org.python.apache.xerces.@1"/>
             <rule pattern="org.apache.wml.**" result="org.python.apache.wml.@1"/>
