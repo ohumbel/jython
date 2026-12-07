@@ -263,6 +263,11 @@ An example ant.properties file:
             <pathelement location="${test.compile.dir}" />
             <pathelement location="${cpptasks.jar.dir}" />
         </path>
+
+        <path id="verification.anttasks.classpath">
+            <pathelement location="${compile.dir}" />
+            <path refid="main.classpath" />
+        </path>
     </target>
 
     <target name="init"
@@ -899,7 +904,9 @@ The text for an official release would continue like ...
         </jarjar>
     </target>
 
-    <target name="jar-standalone" depends="jar-complete, copy-lib">
+    <import file="verification.xml"/>
+
+    <target name="jar-standalone" depends="verify, jar-complete, copy-lib">
         <jar destfile="${dist.dir}/${jython.standalone.jar}" update="${jar.update}">
             <zipfileset src="${dist.dir}/${jython.deploy.jar}"/>
             <fileset dir="${dist.dir}" includes="Lib/**" excludes="Lib/test/**" />

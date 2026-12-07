@@ -1,0 +1,38 @@
+<project name="verification" default="verify" basedir=".">
+
+    <import file="build.xml"/>
+
+    <target name="verify-antlr" depends="jar-complete">
+        <fail message="Verification failed: ANTLR runtime classes were not found in package org.python.antlr.runtime in ${dist.dir}/${jython.deploy.jar}">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="org.python.antlr.runtime.Parser" classpath="${dist.dir}/${jython.deploy.jar}"/>
+                        <available classname="org.python.antlr.runtime.Lexer" classpath="${dist.dir}/${jython.deploy.jar}"/>
+                        <available classname="org.python.antlr.runtime.tree.CommonTree" classpath="${dist.dir}/${jython.deploy.jar}"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: ANTLR runtime classes were still found in package org.antlr.runtime in ${dist.dir}/${jython.deploy.jar}">
+            <condition>
+                <or>
+                    <available classname="org.antlr.runtime.Parser" classpath="${dist.dir}/${jython.deploy.jar}"/>
+                    <available classname="org.antlr.runtime.Lexer" classpath="${dist.dir}/${jython.deploy.jar}"/>
+                    <available classname="org.antlr.runtime.tree.CommonTree" classpath="${dist.dir}/${jython.deploy.jar}"/>
+                </or>
+            </condition>
+        </fail>
+        <taskdef name="verify-caller" classname="org.python.util.verification.VerifyCallerTask">
+            <classpath refid="verification.anttasks.classpath"/>
+        </taskdef>
+        <verify-caller jarFile="${dist.dir}/${jython.deploy.jar}"
+                       className="org.python.antlr.BaseParser"
+                       expectedPackage="org.python.antlr.runtime"
+                       forbiddenPackage="org.antlr.runtime"
+        />
+    </target>
+
+    <target name="verify" depends="verify-antlr"/>
+
+</project>
