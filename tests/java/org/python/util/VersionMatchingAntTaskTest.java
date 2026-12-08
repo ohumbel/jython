@@ -53,7 +53,7 @@ class VersionMatchingAntTaskTest {
     void testParseGradleAretfacts() throws IOException {
         Set<String> gradleArtefacts = task.parseGradleArtefacts();
         assertNotNull(gradleArtefacts);
-        assertEquals(41, gradleArtefacts.size());
+        assertEquals(42, gradleArtefacts.size());
     }
 
     @Test
@@ -67,6 +67,7 @@ class VersionMatchingAntTaskTest {
                         "asm-9.11.1.jar", //
                         "asm-commons-9.11.1.jar", //
                         "asm-util-9.11.1.jar", //
+                        "assertj-core-3.27.7.jar", // "
                         "bcpkix-jdk18on-1.87.jar", //
                         "bcprov-jdk18on-1.87.jar", //
                         "commons-compress-1.28.0.jar", //

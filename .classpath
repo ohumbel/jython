@@ -16,6 +16,7 @@
     <classpathentry kind="lib" path="extlibs/asm-9.11.1.jar"/>
     <classpathentry kind="lib" path="extlibs/asm-commons-9.11.1.jar"/>
     <classpathentry kind="lib" path="extlibs/asm-util-9.11.1.jar"/>
+    <classpathentry kind="lib" path="extlibs/assertj-core-3.27.7.jar"/>
     <classpathentry kind="lib" path="extlibs/bcpkix-jdk18on-1.87.jar"/>
     <classpathentry kind="lib" path="extlibs/bcprov-jdk18on-1.87.jar"/>
     <classpathentry kind="lib" path="extlibs/commons-compress-1.28.0.jar"/>

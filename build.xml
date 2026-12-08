@@ -249,6 +249,7 @@ An example ant.properties file:
         <path id="test.classpath">
             <path refid="main.classpath"/>
             <filelist dir="${extlibs.dir}">
+            	<file name="assertj-core-3.27.7.jar"/>
                 <file name="junit-jupiter-6.1.3.jar"/>
                 <file name="junit-jupiter-api-6.1.3.jar"/>
                 <file name="junit-jupiter-engine-6.1.3.jar"/>
@@ -1227,6 +1228,7 @@ The text for an official release would continue like ...
                 <exclude name="callbacker_test.jar"/>
                 <exclude name="extlibs/antlr*.jar" />
                 <exclude name="extlibs/asm*.jar" />
+                <exclude name="extlibs/assertj*.jar" />
                 <exclude name="extlibs/jarjar*.jar" />
                 <exclude name="extlibs/junit*.jar" />
                 <exclude name="extlibs/opentest4j*.jar" />

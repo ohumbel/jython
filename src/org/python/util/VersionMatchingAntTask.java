@@ -28,6 +28,7 @@ public class VersionMatchingAntTask extends Task {
                         List.of("asm-%s.jar", //
                                         "asm-commons-%s.jar", //
                                         "asm-util-%s.jar"));
+        ARTEFACT_NAME_FORMATS.put("rev_assertj", List.of("assertj-core-%s.jar"));
         ARTEFACT_NAME_FORMATS.put("rev_bouncycastle", //
                         List.of("bcpkix-jdk18on-%s.jar", //
                                         "bcprov-jdk18on-%s.jar"));

@@ -166,6 +166,7 @@ dependencies {
 
   testImplementation(libs.junit.jupiter)
   testImplementation(libs.junit.platform.launcher)
+  testImplementation(libs.assertj)
   testImplementation(libs.antlr.complete)
   // to trigger dependabot on jarjar
   testImplementation(libs.ant.jarjar)
