@@ -62,9 +62,9 @@ The first setting of a property wins. Further settings are ignored.
 An example ant.properties file:
 -------------------------------
 
-# - option for javac (build.compiler=modern is a global option to use standard jdk 1.8)
+# - option for javac (build.compiler=modern is a global option to use standard jdk 21)
 #build.compiler=modern
-#jdk.target.version=1.8
+#jdk.target.version=21
 #debug=false
 #deprecation=off
         </echo>
@@ -87,8 +87,8 @@ An example ant.properties file:
 
         <property file="${user.home}/ant.properties" />
         <property file="${basedir}/ant.properties" />
-        <property name="jython.java.version" value="1.8" />
-        <property name="jdk.source.version" value="1.8" />
+        <property name="jython.java.version" value="21" />
+        <property name="jdk.source.version" value="21" />
 
         <!-- Designate the official release encoded in parts. In normal times, this is the *next*
              official release, e.g. 2.7.2b2 while working towards 2.7.2b2, and sys.version will be
