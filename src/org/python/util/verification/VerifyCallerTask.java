@@ -82,11 +82,12 @@ public class VerifyCallerTask extends Task {
         }
 
         String classEntryPath = className.replace('.', '/') + ".class";
-        log("Verifying bytecode references in class " + className + " from " + jarFile.getPath());
 
         Set<String> referencedClasses = extractReferencedClasses(jarFile, classEntryPath);
 
-        log("Referenced classes found in bytecode: " + referencedClasses);
+        if (referencedClasses.isEmpty()) {
+            throw new BuildException("No referenced classes found in " + className);
+        }
 
         Set<String> expectedMatches = new HashSet<>();
         Set<String> forbiddenMatches = new HashSet<>();
@@ -111,7 +112,7 @@ public class VerifyCallerTask extends Task {
                             + " does not statically reference expected package '" + expectedPackage + "'");
         }
 
-        log("Static bytecode verification SUCCESSFUL: " + className + " uses repackaged classes " + expectedMatches);
+        log("Static bytecode verification SUCCESSFUL: " + className + " uses repackaged classes.");
     }
 
     public static Set<String> extractReferencedClasses(File jar, String classEntryName) throws BuildException {
