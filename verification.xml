@@ -2,37 +2,43 @@
 
     <import file="build.xml"/>
 
+    <target name="init-verification">
+        <property name="repackaged.jar" value="${dist.dir}/${jython.deploy.jar}"/>
+    </target>
+
     <target name="verify-antlr" depends="jar-complete">
-        <fail message="Verification failed: ANTLR runtime classes were not found in package org.python.antlr.runtime in ${dist.dir}/${jython.deploy.jar}">
+        <property name="antlrExpectedPackage" value="org.python.antlr.runtime"/>
+        <property name="antlrForbiddenPackage" value="org.antlr.runtime"/>
+        <fail message="Verification failed: ANTLR runtime classes were not found in package ${antlrExpectedPackage} in ${repackaged.jar}">
             <condition>
                 <not>
                     <and>
-                        <available classname="org.python.antlr.runtime.Parser" classpath="${dist.dir}/${jython.deploy.jar}"/>
-                        <available classname="org.python.antlr.runtime.Lexer" classpath="${dist.dir}/${jython.deploy.jar}"/>
-                        <available classname="org.python.antlr.runtime.tree.CommonTree" classpath="${dist.dir}/${jython.deploy.jar}"/>
+                        <available classname="${antlrExpectedPackage}.Parser" classpath="${repackaged.jar}"/>
+                        <available classname="${antlrExpectedPackage}.Lexer" classpath="${repackaged.jar}"/>
+                        <available classname="${antlrExpectedPackage}.tree.CommonTree" classpath="${repackaged.jar}"/>
                     </and>
                 </not>
             </condition>
         </fail>
-        <fail message="Verification failed: ANTLR runtime classes were still found in package org.antlr.runtime in ${dist.dir}/${jython.deploy.jar}">
+        <fail message="Verification failed: ANTLR runtime classes were still found in package ${antlrForbiddenPackage} in ${repackaged.jar}">
             <condition>
                 <or>
-                    <available classname="org.antlr.runtime.Parser" classpath="${dist.dir}/${jython.deploy.jar}"/>
-                    <available classname="org.antlr.runtime.Lexer" classpath="${dist.dir}/${jython.deploy.jar}"/>
-                    <available classname="org.antlr.runtime.tree.CommonTree" classpath="${dist.dir}/${jython.deploy.jar}"/>
+                    <available classname="${antlrForbiddenPackage}.Parser" classpath="${repackaged.jar}"/>
+                    <available classname="${antlrForbiddenPackage}.Lexer" classpath="${repackaged.jar}"/>
+                    <available classname="${antlrForbiddenPackage}.tree.CommonTree" classpath="${repackaged.jar}"/>
                 </or>
             </condition>
         </fail>
         <taskdef name="verify-caller" classname="org.python.util.verification.VerifyCallerTask">
             <classpath refid="verification.anttasks.classpath"/>
         </taskdef>
-        <verify-caller jarFile="${dist.dir}/${jython.deploy.jar}"
+        <verify-caller jarFile="${repackaged.jar}"
                        className="org.python.antlr.BaseParser"
-                       expectedPackage="org.python.antlr.runtime"
-                       forbiddenPackage="org.antlr.runtime"
+                       expectedPackage="${antlrExpectedPackage}"
+                       forbiddenPackage="${antlrForbiddenPackage}"
         />
     </target>
-
-    <target name="verify" depends="verify-antlr"/>
+    
+    <target name="verify" depends="init-verification, verify-antlr"/>
 
 </project>
