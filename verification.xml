@@ -1,3 +1,4 @@
+<!-- Verification of the jarjar repackaging -->
 <project name="verification" default="verify" basedir=".">
 
     <import file="build.xml"/>
@@ -29,13 +30,13 @@
                 </or>
             </condition>
         </fail>
-        <taskdef name="verify-caller" classname="org.python.util.verification.VerifyCallerTask">
+        <taskdef name="verify-bytecode" classname="org.python.util.verification.VerifyBytecodeTask">
             <classpath refid="verification.anttasks.classpath"/>
         </taskdef>
-        <verify-caller jarFile="${repackaged.jar}"
-                       className="org.python.antlr.BaseParser"
-                       expectedPackage="${antlrExpectedPackage}"
-                       forbiddenPackage="${antlrForbiddenPackage}"
+        <verify-bytecode jarFile="${repackaged.jar}"
+                         className="org.python.antlr.BaseParser"
+                         expectedPackage="${antlrExpectedPackage}"
+                         forbiddenPackage="${antlrForbiddenPackage}"
         />
     </target>
     

@@ -20,14 +20,14 @@ import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
 import org.objectweb.asm.TypePath;
 
-public class VerifyCallerTask extends Task {
+public class VerifyBytecodeTask extends Task {
 
     private File jarFile;
     private String className;
     private String expectedPackage;
     private String forbiddenPackage;
 
-    public VerifyCallerTask() {
+    public VerifyBytecodeTask() {
     }
 
     public void setJarFile(File jarFile) {
