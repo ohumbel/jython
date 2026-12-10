@@ -5,9 +5,12 @@
 
     <target name="init-verification">
         <property name="repackaged.jar" value="${dist.dir}/${jython.deploy.jar}"/>
+        <taskdef name="verify-bytecode" classname="org.python.util.verification.VerifyBytecodeTask">
+            <classpath refid="verification.anttasks.classpath"/>
+        </taskdef>
     </target>
 
-    <target name="verify-antlr" depends="jar-complete">
+    <target name="verify-antlr">
         <property name="antlrExpectedPackage" value="org.python.antlr.runtime"/>
         <property name="antlrForbiddenPackage" value="org.antlr.runtime"/>
         <fail message="Verification failed: ANTLR runtime classes were not found in package ${antlrExpectedPackage} in ${repackaged.jar}">
@@ -30,9 +33,6 @@
                 </or>
             </condition>
         </fail>
-        <taskdef name="verify-bytecode" classname="org.python.util.verification.VerifyBytecodeTask">
-            <classpath refid="verification.anttasks.classpath"/>
-        </taskdef>
         <verify-bytecode jarFile="${repackaged.jar}"
                          className="org.python.antlr.BaseParser"
                          expectedPackage="${antlrExpectedPackage}"
@@ -40,6 +40,6 @@
         />
     </target>
     
-    <target name="verify" depends="init-verification, verify-antlr"/>
+    <target name="verify" depends="jar-complete, init-verification, verify-antlr"/>
 
 </project>
