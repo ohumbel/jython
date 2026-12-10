@@ -13,7 +13,7 @@
     <target name="verify-antlr">
         <property name="antlrExpectedPackage" value="org.python.antlr.runtime"/>
         <property name="antlrForbiddenPackage" value="org.antlr.runtime"/>
-        <fail message="Verification failed: ANTLR runtime classes were not found in package ${antlrExpectedPackage} in ${repackaged.jar}">
+        <fail message="Verification failed: antlr runtime classes were not found in package ${antlrExpectedPackage} in ${repackaged.jar}">
             <condition>
                 <not>
                     <and>
@@ -24,7 +24,7 @@
                 </not>
             </condition>
         </fail>
-        <fail message="Verification failed: ANTLR runtime classes were still found in package ${antlrForbiddenPackage} in ${repackaged.jar}">
+        <fail message="Verification failed: antlr runtime classes were still found in package ${antlrForbiddenPackage} in ${repackaged.jar}">
             <condition>
                 <or>
                     <available classname="${antlrForbiddenPackage}.Parser" classpath="${repackaged.jar}"/>
@@ -39,7 +39,48 @@
                          forbiddenPackage="${antlrForbiddenPackage}"
         />
     </target>
-    
-    <target name="verify" depends="jar-complete, init-verification, verify-antlr"/>
+
+    <target name="verify-asm">
+        <property name="asmExpectedPackage" value="org.python.objectweb.asm"/>
+        <property name="asmForbiddenPackage" value="org.objectweb.asm"/>
+        <fail message="Verification failed: asm runtime classes were not found in package ${asmExpectedPackage} in ${repackaged.jar}">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="${asmExpectedPackage}.ClassWriter" classpath="${repackaged.jar}"/>
+                        <available classname="${asmExpectedPackage}.ClassReader" classpath="${repackaged.jar}"/>
+                        <available classname="${asmExpectedPackage}.commons.Method" classpath="${repackaged.jar}"/>
+                        <available classname="${asmExpectedPackage}.commons.AdviceAdapter" classpath="${repackaged.jar}"/>
+                        <available classname="${asmExpectedPackage}.util.Textifier" classpath="${repackaged.jar}"/>
+                        <available classname="${asmExpectedPackage}.util.TraceMethodVisitor" classpath="${repackaged.jar}"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: asm runtime classes were still found in package ${asmForbiddenPackage} in ${repackaged.jar}">
+            <condition>
+                <or>
+                    <available classname="${asmForbiddenPackage}.ClassWriter" classpath="${repackaged.jar}"/>
+                    <available classname="${asmForbiddenPackage}.ClassReader" classpath="${repackaged.jar}"/>
+                    <available classname="${asmForbiddenPackage}.commons.Method" classpath="${repackaged.jar}"/>
+                    <available classname="${asmForbiddenPackage}.commons.AdviceAdapter" classpath="${repackaged.jar}"/>
+                    <available classname="${asmForbiddenPackage}.util.Textifier" classpath="${repackaged.jar}"/>
+                    <available classname="${asmForbiddenPackage}.util.TraceMethodVisitor" classpath="${repackaged.jar}"/>
+                </or>
+            </condition>
+        </fail>
+        <verify-bytecode jarFile="${repackaged.jar}"
+                         className="org.python.compiler.CodeCompiler"
+                         expectedPackage="${asmExpectedPackage}"
+                         forbiddenPackage="${asmrForbiddenPackage}"
+        />
+        <verify-bytecode jarFile="${repackaged.jar}"
+                         className="org.python.modules.jffi.AsmClassBuilder"
+                         expectedPackage="${asmExpectedPackage}"
+                         forbiddenPackage="${asmForbiddenPackage}"
+        />
+    </target>
+
+    <target name="verify" depends="jar-complete, init-verification, verify-antlr, verify-asm"/>
 
 </project>
