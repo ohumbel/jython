@@ -81,6 +81,38 @@
         />
     </target>
 
-    <target name="verify" depends="jar-complete, init-verification, verify-antlr, verify-asm"/>
+    <target name="verify-bouncycastle">
+        <property name="bouncycastleExpectedPackage" value="org.python.bouncycastle"/>
+        <property name="bouncycastleForbiddenPackage" value="org.bouncycastle"/>
+        <fail message="Verification failed: bouncycastle runtime classes were not found in package ${bouncycastleExpectedPackage} in ${repackaged.jar}">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="${bouncycastleExpectedPackage}.jce.provider.BouncyCastleProvider" classpath="${repackaged.jar}"/>
+                        <available classname="${bouncycastleExpectedPackage}.crypto.Digest" classpath="${repackaged.jar}"/>
+                        <available classname="${bouncycastleExpectedPackage}.asn1.ASN1Object" classpath="${repackaged.jar}"/>
+                        <available classname="${bouncycastleExpectedPackage}.cert.X509CertificateHolder" classpath="${repackaged.jar}"/>
+                        <available classname="${bouncycastleExpectedPackage}.cms.CMSSignedData" classpath="${repackaged.jar}"/>
+                        <available classname="${bouncycastleExpectedPackage}.pkcs.PKCS10CertificationRequest" classpath="${repackaged.jar}"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: bouncycastle runtime classes were still found in package ${bouncycastleForbiddenPackage} in ${repackaged.jar}">
+            <condition>
+                <or>
+                    <available classname="${bouncycastleForbiddenPackage}.jce.provider.BouncyCastleProvider" classpath="${repackaged.jar}"/>
+                    <available classname="${bouncycastleForbiddenPackage}.crypto.Digest" classpath="${repackaged.jar}"/>
+                    <available classname="${bouncycastleForbiddenPackage}.asn1.ASN1Object" classpath="${repackaged.jar}"/>
+                    <available classname="${bouncycastleForbiddenPackage}.cert.X509CertificateHolder" classpath="${repackaged.jar}"/>
+                    <available classname="${bouncycastleForbiddenPackage}.cms.CMSSignedData" classpath="${repackaged.jar}"/>
+                    <available classname="${bouncycastleForbiddenPackage}.pkcs.PKCS10CertificationRequest" classpath="${repackaged.jar}"/>
+                </or>
+            </condition>
+        </fail>
+        <!-- No calling bouncycastle verification (only a _sslcerts.py file in jython does the import) -->
+    </target>
+
+    <target name="verify" depends="jar-complete, init-verification, verify-antlr, verify-asm, verify-bouncycastle"/>
 
 </project>
