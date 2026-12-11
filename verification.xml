@@ -221,6 +221,36 @@
         />
     </target>
 
+    <target name="verify-icu4j">
+        <property name="icu4jExpectedPackage" value="org.python.icu"/>
+        <property name="icu4jForbiddenPackage" value="com.ibm.icu"/>
+        <fail message="Verification failed: icu4j runtime classes were not found in package ${icu4jExpectedPackage} in ${repackaged.jar}">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="${icu4jExpectedPackage}.text.StringPrep" classpath="${repackaged.jar}"/>
+                        <available classname="${icu4jExpectedPackage}.text.DateFormat" classpath="${repackaged.jar}"/>
+                        <available classname="${icu4jExpectedPackage}.util.ULocale" classpath="${repackaged.jar}"/>
+                        <available classname="${icu4jExpectedPackage}.util.Calendar" classpath="${repackaged.jar}"/>
+                        <available classname="${icu4jExpectedPackage}.util.TimeZone" classpath="${repackaged.jar}"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: icu4j runtime classes were still found in package ${icu4jForbiddenPackage} in ${repackaged.jar}">
+            <condition>
+                <or>
+                    <available classname="${icu4jForbiddenPackage}.text.StringPrep" classpath="${repackaged.jar}"/>
+                    <available classname="${icu4jForbiddenPackage}.text.DateFormat" classpath="${repackaged.jar}"/>
+                    <available classname="${icu4jForbiddenPackage}.util.ULocale" classpath="${repackaged.jar}"/>
+                    <available classname="${icu4jForbiddenPackage}.util.Calendar" classpath="${repackaged.jar}"/>
+                    <available classname="${icu4jForbiddenPackage}.util.TimeZone" classpath="${repackaged.jar}"/>
+                </or>
+            </condition>
+        </fail>
+        <!-- no calling icu4j verification (org.python.icu / com.ibm.icu imports only found in idna.py and unicodedata.py) -->
+    </target>
+
     <target name="verify" depends="jar-complete, 
         init-verification, 
         verify-antlr, 
@@ -228,7 +258,8 @@
         verify-bouncycastle, 
         verify-commons-compress,
         verify-commons-io,
-        verify-google"
+        verify-google,
+    	verify-icu4j"
     />
 
 </project>
