@@ -315,6 +315,38 @@
         />
     </target>
 
+    <target name="verify-xerces">
+        <property name="xercesExpectedPackage" value="org.python.apache.xerces"/>
+        <property name="xercesForbiddenPackage" value="org.apache.xerces"/>
+        <fail message="Verification failed: xerces runtime classes were not found in package ${xercesExpectedPackage} in ${repackaged.jar}">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="${xercesExpectedPackage}.parsers.SAXParser" classpath="${repackaged.jar}"/>
+                        <available classname="${xercesExpectedPackage}.dom.DocumentImpl" classpath="${repackaged.jar}"/>
+                        <!-- at the moment no imports of these found, but repackage rules present: -->
+                        <available classname="org.python.apache.xml.serialize.HTMLSerializer" classpath="${repackaged.jar}"/>
+                        <available classname="org.python.apache.wml.WMLElement" classpath="${repackaged.jar}"/>
+                        <available classname="org.python.apache.html.dom.HTMLLinkElementImpl" classpath="${repackaged.jar}"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: xerces runtime classes were still found in package ${xercesForbiddenPackage} in ${repackaged.jar}">
+            <condition>
+                <or>
+                    <available classname="${xercesForbiddenPackage}.parsers.SAXParser" classpath="${repackaged.jar}"/>
+                    <available classname="${xercesForbiddenPackage}.dom.DocumentImpl" classpath="${repackaged.jar}"/>
+                    <!-- at the moment no imports of these found, but repackage rules present: -->
+                    <available classname="org.apache.xml.serialize.HTMLSerializer" classpath="${repackaged.jar}"/>
+                    <available classname="org.apache.wml.WMLElement" classpath="${repackaged.jar}"/>
+                    <available classname="org.apache.html.dom.HTMLLinkElementImpl" classpath="${repackaged.jar}"/>
+                </or>
+            </condition>
+        </fail>
+        <!-- no calling xerces verification (org.python.apache.xerces/org.apache.xerces imports only found in expat.py) -->
+    </target>
+
     <target name="verify" depends="jar-complete, 
         init-verification, 
         verify-antlr, 
@@ -325,7 +357,8 @@
         verify-google,
         verify-icu4j,
         verify-netty,
-        verify-sizeof"
+        verify-sizeof,
+        verify-xerces"
     />
 
 </project>
