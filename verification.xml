@@ -347,6 +347,47 @@
         <!-- no calling xerces verification (org.python.apache.xerces/org.apache.xerces imports only found in expat.py) -->
     </target>
 
+    <target name="verify-as-is">
+        <fail message="Verification failed: As-is library classes or native resources were not found in original packages in ${repackaged.jar}">
+            <condition>
+                <not>
+                    <and>
+                        <!-- jffi -->
+                        <available classname="com.kenai.jffi.Foreign" classpath="${repackaged.jar}"/>
+                        <available classname="com.kenai.jffi.Library" classpath="${repackaged.jar}"/>
+                        <available classname="com.kenai.jffi.Type" classpath="${repackaged.jar}"/>
+                        <!-- jffi-native -->
+                        <available resource="jni/Darwin/libjffi-1.2.jnilib" classpath="${repackaged.jar}"/>
+                        <available resource="jni/x86_64-Linux/libjffi-1.2.so" classpath="${repackaged.jar}"/>
+                        <available resource="jni/x86_64-Windows/jffi-1.2.dll" classpath="${repackaged.jar}"/>
+                        <!-- jnr-constants -->
+                        <available classname="jnr.constants.Constant" classpath="${repackaged.jar}"/>
+                        <available classname="jnr.constants.PlatformConstants" classpath="${repackaged.jar}"/>
+                        <available classname="jnr.constants.platform.Errno" classpath="${repackaged.jar}"/>
+                        <!-- jnr-ffi -->
+                        <available classname="jnr.ffi.LibraryLoader" classpath="${repackaged.jar}"/>
+                        <available classname="jnr.ffi.Pointer" classpath="${repackaged.jar}"/>
+                        <available classname="jnr.ffi.Struct" classpath="${repackaged.jar}"/>
+                        <!-- jnr-netdb -->
+                        <available classname="jnr.netdb.Protocol" classpath="${repackaged.jar}"/>
+                        <available classname="jnr.netdb.Service" classpath="${repackaged.jar}"/>
+                        <available classname="jnr.netdb.ProtocolsDB" classpath="${repackaged.jar}"/>
+                        <!-- jnr-posix -->
+                        <available classname="jnr.posix.POSIX" classpath="${repackaged.jar}"/>
+                        <available classname="jnr.posix.POSIXFactory" classpath="${repackaged.jar}"/>
+                        <available classname="jnr.posix.FileStat" classpath="${repackaged.jar}"/>
+                        <!-- jline -->
+                        <available classname="org.jline.terminal.Terminal" classpath="${repackaged.jar}"/>
+                        <available classname="org.jline.terminal.TerminalBuilder" classpath="${repackaged.jar}"/>
+                        <available classname="org.jline.reader.LineReader" classpath="${repackaged.jar}"/>
+                        <available classname="org.jline.builtins.Commands" classpath="${repackaged.jar}"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <!-- no calling verification -->
+    </target>
+
     <target name="verify" depends="jar-complete, 
         init-verification, 
         verify-antlr, 
@@ -358,7 +399,8 @@
         verify-icu4j,
         verify-netty,
         verify-sizeof,
-        verify-xerces"
+        verify-xerces,
+        verify-as-is"
     />
 
 </project>
