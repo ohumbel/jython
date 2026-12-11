@@ -183,13 +183,52 @@
         />
     </target>
 
+    <target name="verify-google">
+        <property name="googleExpectedPackage" value="org.python.google"/>
+        <property name="googleForbiddenPackage" value="com.google"/>
+        <fail message="Verification failed: google runtime classes were not found in package ${googleExpectedPackage} in ${repackaged.jar}">
+            <condition>
+                <not>
+                    <and>
+                        <!-- failureaccess -->
+                        <available classname="${googleExpectedPackage}.common.util.concurrent.internal.InternalFutureFailureAccess" classpath="${repackaged.jar}"/>
+                        <available classname="${googleExpectedPackage}.common.util.concurrent.internal.InternalFutures" classpath="${repackaged.jar}"/>
+                        <!-- guava -->
+                        <available classname="${googleExpectedPackage}.common.base.CharMatcher" classpath="${repackaged.jar}"/>
+                        <available classname="${googleExpectedPackage}.common.collect.ImmutableList" classpath="${repackaged.jar}"/>
+                        <available classname="${googleExpectedPackage}.common.io.ByteStreams" classpath="${repackaged.jar}"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: google runtime classes were still found in package ${googleForbiddenPackage} in ${repackaged.jar}">
+            <condition>
+                <or>
+                    <!-- failureaccess -->
+                    <available classname="${googleForbiddenPackage}.common.util.concurrent.internal.InternalFutureFailureAccess" classpath="${repackaged.jar}"/>
+                    <available classname="${googleForbiddenPackage}.common.util.concurrent.internal.InternalFutures" classpath="${repackaged.jar}"/>
+                    <!-- guava -->
+                    <available classname="${googleForbiddenPackage}.common.base.CharMatcher" classpath="${repackaged.jar}"/>
+                    <available classname="${googleForbiddenPackage}.common.collect.ImmutableList" classpath="${repackaged.jar}"/>
+                    <available classname="${googleForbiddenPackage}.common.io.ByteStreams" classpath="${repackaged.jar}"/>
+                </or>
+            </condition>
+        </fail>
+        <verify-bytecode jarFile="${repackaged.jar}"
+                         className="org.python.core.PyBaseCode"
+                         expectedPackage="${googleExpectedPackage}"
+                         forbiddenPackage="${googleForbiddenPackage}"
+        />
+    </target>
+
     <target name="verify" depends="jar-complete, 
         init-verification, 
         verify-antlr, 
         verify-asm, 
         verify-bouncycastle, 
         verify-commons-compress,
-        verify-commons-io"
+        verify-commons-io,
+        verify-google"
     />
 
 </project>
