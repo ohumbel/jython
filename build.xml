@@ -807,7 +807,7 @@ The text for an official release would continue like ...
     </target>
 
 	<target name="version_check" depends="compile">
-        <taskdef name="versionmatching" classname="org.python.util.VersionMatchingAntTask">
+        <taskdef name="versionmatching" classname="org.python.util.verification.VersionMatchingAntTask">
             <classpath>
                 <path refid="main.classpath" />
                 <pathelement path="${compile.dir}" />

@@ -1,12 +1,12 @@
-package org.python.util;
+package org.python.util.verification;
 
 import static java.nio.file.Files.exists;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.python.util.VersionMatchingAntTask.calculateGradleArtefacts;
-import static org.python.util.VersionMatchingAntTask.checkAntArtefact;
-import static org.python.util.VersionMatchingAntTask.unquote;
+import static org.python.util.verification.VersionMatchingAntTask.calculateGradleArtefacts;
+import static org.python.util.verification.VersionMatchingAntTask.checkAntArtefact;
+import static org.python.util.verification.VersionMatchingAntTask.unquote;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
