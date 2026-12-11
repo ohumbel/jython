@@ -285,6 +285,36 @@
         <!-- no calling netty verification (org.python.netty/io.netty imports only found in ssl.py, _sslcerts.py and _socket.py) -->
     </target>
 
+    <target name="verify-sizeof">
+        <property name="sizeofExpectedPackage" value="org.python.sizeof"/>
+        <property name="sizeofForbiddenPackage" value="com.carrotsearch.sizeof"/>
+        <fail message="Verification failed: sizeof runtime classes were not found in package ${sizeofExpectedPackage} in ${repackaged.jar}">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="${sizeofExpectedPackage}.RamUsageEstimator" classpath="${repackaged.jar}"/>
+                        <available classname="${sizeofExpectedPackage}.ObjectTree" classpath="${repackaged.jar}"/>
+                        <available classname="${sizeofExpectedPackage}.BlackMagic" classpath="${repackaged.jar}"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: sizeof runtime classes were still found in package ${sizeofForbiddenPackage} in ${repackaged.jar}">
+            <condition>
+                <or>
+                    <available classname="${sizeofForbiddenPackage}.RamUsageEstimator" classpath="${repackaged.jar}"/>
+                    <available classname="${sizeofForbiddenPackage}.ObjectTree" classpath="${repackaged.jar}"/>
+                    <available classname="${sizeofForbiddenPackage}.BlackMagic" classpath="${repackaged.jar}"/>
+                </or>
+            </condition>
+        </fail>
+        <verify-bytecode jarFile="${repackaged.jar}"
+                         className="org.python.core.PySystemState"
+                         expectedPackage="${sizeofExpectedPackage}"
+                         forbiddenPackage="${sizeofForbiddenPackage}"
+        />
+    </target>
+
     <target name="verify" depends="jar-complete, 
         init-verification, 
         verify-antlr, 
@@ -294,7 +324,8 @@
         verify-commons-io,
         verify-google,
         verify-icu4j,
-        verify-netty"
+        verify-netty,
+        verify-sizeof"
     />
 
 </project>
