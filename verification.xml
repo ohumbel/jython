@@ -110,7 +110,7 @@
                 </or>
             </condition>
         </fail>
-        <!-- No calling bouncycastle verification (only a _sslcerts.py file in jython does the import) -->
+        <!-- No calling bouncycastle verification (org.python.bouncycastle/org.bouncycastle imports only found in _sslcerts.py) -->
     </target>
 
     <target name="verify-commons-compress">
@@ -248,7 +248,41 @@
                 </or>
             </condition>
         </fail>
-        <!-- no calling icu4j verification (org.python.icu / com.ibm.icu imports only found in idna.py and unicodedata.py) -->
+        <!-- no calling icu4j verification (org.python.icu/com.ibm.icu imports only found in idna.py and unicodedata.py) -->
+    </target>
+
+    <target name="verify-netty">
+        <property name="nettyExpectedPackage" value="org.python.netty"/>
+        <property name="nettyForbiddenPackage" value="io.netty"/>
+        <fail message="Verification failed: netty runtime classes were not found in package ${nettyExpectedPackage} in ${repackaged.jar}">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="${nettyExpectedPackage}.buffer.ByteBuf" classpath="${repackaged.jar}"/>
+                        <available classname="${nettyExpectedPackage}.handler.codec.ByteToMessageDecoder" classpath="${repackaged.jar}"/>
+                        <available classname="${nettyExpectedPackage}.util.HashedWheelTimer" classpath="${repackaged.jar}"/>
+                        <available classname="${nettyExpectedPackage}.handler.ssl.SslHandler" classpath="${repackaged.jar}"/>
+                        <available classname="${nettyExpectedPackage}.resolver.AddressResolver" classpath="${repackaged.jar}"/>
+                        <available classname="${nettyExpectedPackage}.channel.Channel" classpath="${repackaged.jar}"/>
+                        <available classname="${nettyExpectedPackage}.channel.unix.DomainSocketAddress" classpath="${repackaged.jar}"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: netty runtime classes were still found in package ${nettyForbiddenPackage} in ${repackaged.jar}">
+            <condition>
+                <or>
+                    <available classname="${nettyForbiddenPackage}.buffer.ByteBuf" classpath="${repackaged.jar}"/>
+                    <available classname="${nettyForbiddenPackage}.handler.codec.ByteToMessageDecoder" classpath="${repackaged.jar}"/>
+                    <available classname="${nettyForbiddenPackage}.util.HashedWheelTimer" classpath="${repackaged.jar}"/>
+                    <available classname="${nettyForbiddenPackage}.handler.ssl.SslHandler" classpath="${repackaged.jar}"/>
+                    <available classname="${nettyForbiddenPackage}.resolver.AddressResolver" classpath="${repackaged.jar}"/>
+                    <available classname="${nettyForbiddenPackage}.channel.Channel" classpath="${repackaged.jar}"/>
+                    <available classname="${nettyForbiddenPackage}.channel.unix.DomainSocketAddress" classpath="${repackaged.jar}"/>
+                </or>
+            </condition>
+        </fail>
+        <!-- no calling netty verification (org.python.netty/io.netty imports only found in ssl.py, _sslcerts.py and _socket.py) -->
     </target>
 
     <target name="verify" depends="jar-complete, 
@@ -259,7 +293,8 @@
         verify-commons-compress,
         verify-commons-io,
         verify-google,
-    	verify-icu4j"
+        verify-icu4j,
+        verify-netty"
     />
 
 </project>
