@@ -62,9 +62,9 @@ The first setting of a property wins. Further settings are ignored.
 An example ant.properties file:
 -------------------------------
 
-# - option for javac (build.compiler=modern is a global option to use standard jdk 1.8)
+# - option for javac (build.compiler=modern is a global option to use standard jdk 21)
 #build.compiler=modern
-#jdk.target.version=1.8
+#jdk.target.version=21
 #debug=false
 #deprecation=off
         </echo>
@@ -87,8 +87,8 @@ An example ant.properties file:
 
         <property file="${user.home}/ant.properties" />
         <property file="${basedir}/ant.properties" />
-        <property name="jython.java.version" value="1.8" />
-        <property name="jdk.source.version" value="1.8" />
+        <property name="jython.java.version" value="21" />
+        <property name="jdk.source.version" value="21" />
 
         <!-- Designate the official release encoded in parts. In normal times, this is the *next*
              official release, e.g. 2.7.2b2 while working towards 2.7.2b2, and sys.version will be
@@ -249,6 +249,7 @@ An example ant.properties file:
         <path id="test.classpath">
             <path refid="main.classpath"/>
             <filelist dir="${extlibs.dir}">
+            	<file name="assertj-core-3.27.7.jar"/>
                 <file name="junit-jupiter-6.1.3.jar"/>
                 <file name="junit-jupiter-api-6.1.3.jar"/>
                 <file name="junit-jupiter-engine-6.1.3.jar"/>
@@ -262,6 +263,11 @@ An example ant.properties file:
             <pathelement location="${compile.dir}" />
             <pathelement location="${test.compile.dir}" />
             <pathelement location="${cpptasks.jar.dir}" />
+        </path>
+
+        <path id="verification.anttasks.classpath">
+            <pathelement location="${compile.dir}" />
+            <path refid="main.classpath" />
         </path>
     </target>
 
@@ -801,7 +807,7 @@ The text for an official release would continue like ...
     </target>
 
 	<target name="version_check" depends="compile">
-        <taskdef name="versionmatching" classname="org.python.util.VersionMatchingAntTask">
+        <taskdef name="versionmatching" classname="org.python.util.verification.VersionMatchingAntTask">
             <classpath>
                 <path refid="main.classpath" />
                 <pathelement path="${compile.dir}" />
@@ -824,16 +830,17 @@ The text for an official release would continue like ...
     </target>
 
     <target name="jar-complete" depends="jar, pycompile">
-        <taskdef name="jarjar" classname="org.pantsbuild.jarjar.JarJarTask">
+        <taskdef name="jarjar" classname="com.eed3si9n.jarjar.JarJarTask">
             <classpath>
-                <pathelement path="extlibs/jarjar-1.7.2.jar" />
+                <pathelement path="extlibs/ant-jarjar-1.18.1.jar" />
+                <pathelement path="extlibs/jarjar-1.18.1.jar" />
                 <path refid="main.classpath" />
             </classpath>
         </taskdef>
         <!-- produce the big shadowed jar using jarjar -->
-        <property name="initial.jarjared.jar" value="jarjared.jar"/>
-        <jarjar destfile="${dist.dir}/${initial.jarjared.jar}" update="${jar.update}">
+        <jarjar destfile="${dist.dir}/${jython.deploy.jar}" filesonly="true" update="${jar.update}">
             <zipfileset src="${dist.dir}/${jython.dev.jar}"/>
+            <!-- this is the initial jar - no direct repackaging rules -->
             <zipfileset src="extlibs/antlr-runtime-3.5.3.jar"/>
             <rule pattern="org.antlr.runtime.**" result="org.python.antlr.runtime.@1"/>
             <zipfileset src="extlibs/asm-9.11.1.jar" excludes="module-info.class"/>
@@ -848,40 +855,36 @@ The text for an official release would continue like ...
             <zipfileset src="extlibs/commons-io-2.22.0.jar" excludes="META-INF/versions/9/module-info.class"/>
             <rule pattern="org.apache.commons.io.**" result="org.python.apache.commons.io.@1"/>
             <zipfileset src="extlibs/failureaccess-1.0.3.jar" excludes="META-INF/**"/>
+            <!-- the com.google repackage rule also applies for failuraccess -->
             <zipfileset src="extlibs/guava-33.8.0-jre.jar" excludes="META-INF/**"/>
             <rule pattern="com.google.**" result="org.python.google.@1"/>
             <zipfileset src="extlibs/icu4j-79.1.jar"/>
             <rule pattern="com.ibm.icu.**" result="org.python.icu.@1"/>
             <zipfileset src="extlibs/netty-buffer-4.2.22.Final.jar" excludes="META-INF/**"/>
-            <rule pattern="io.netty.**" result="org.python.netty.@1"/>
             <zipfileset src="extlibs/netty-codec-base-4.2.22.Final.jar" excludes="META-INF/**"/>
-            <rule pattern="io.netty.**" result="org.python.netty.@1"/>
             <zipfileset src="extlibs/netty-common-4.2.22.Final.jar" excludes="META-INF/**"/>
-            <rule pattern="io.netty.**" result="org.python.netty.@1"/>
             <zipfileset src="extlibs/netty-handler-4.2.22.Final.jar" excludes="META-INF/**"/>
-            <rule pattern="io.netty.**" result="org.python.netty.@1"/>
             <zipfileset src="extlibs/netty-resolver-4.2.22.Final.jar" excludes="META-INF/**"/>
-            <rule pattern="io.netty.**" result="org.python.netty.@1"/>
             <zipfileset src="extlibs/netty-transport-4.2.22.Final.jar" excludes="META-INF/**"/>
-            <rule pattern="io.netty.**" result="org.python.netty.@1"/>
             <zipfileset src="extlibs/netty-transport-native-unix-common-4.2.22.Final.jar" excludes="META-INF/**"/>
+            <!-- this repackage rule applies for every netty jar -->
             <rule pattern="io.netty.**" result="org.python.netty.@1"/>
-            <zipfileset src="${extlibs.dir}/java-sizeof-0.0.5.jar"/>
+            <zipfileset src="extlibs/java-sizeof-0.0.5.jar"/>
             <rule pattern="com.carrotsearch.sizeof.**" result="org.python.sizeof.@1"/>
-            <!-- jnr / jffi: no repackage rule -->
+            <!-- jnr / jffi: no repackage rules -->
             <zipfileset src="extlibs/jffi-1.4.7.jar"/>
             <zipfileset src="extlibs/jffi-1.4.7-native.jar"/>
             <zipfileset src="extlibs/jnr-constants-0.11.4.jar"/>
             <zipfileset src="extlibs/jnr-ffi-2.3.7.jar"/>
             <zipfileset src="extlibs/jnr-netdb-1.2.0.jar"/>
             <zipfileset src="extlibs/jnr-posix-3.2.9.jar"/>
-            <zipfileset src="extlibs/xercesImpl-2.12.2.jar"
-                excludes="META-INF/services/*, org/w3c/**"/>
+            <zipfileset src="extlibs/xercesImpl-2.12.2.jar" excludes="META-INF/services/*, org/w3c/**"/>
             <rule pattern="org.apache.xml.**" result="org.python.apache.xml.@1"/>
             <rule pattern="org.apache.xerces.**" result="org.python.apache.xerces.@1"/>
             <rule pattern="org.apache.wml.**" result="org.python.apache.wml.@1"/>
             <rule pattern="org.apache.html.**" result="org.python.apache.html.@1"/>
-            <!-- leave jline out: jarjar cannot handle FFM classes - if we exclude them, the console is broken -->
+            <!-- pack jline as is: jarjar cannot handle its FFM classes -->
+            <zipfileset src="extlibs/jline-4.7.1.jar"/>
             <manifest>
                 <attribute name="Main-Class" value="org.python.util.jython" />
                 <attribute name="Built-By" value="${user.name}" />
@@ -900,20 +903,11 @@ The text for an official release would continue like ...
                 </section>
             </manifest>
         </jarjar>
-        <!-- pack jline as is - see above -->
-        <jar destfile="${dist.dir}/${jython.deploy.jar}" update="${jar.update}">
-            <zipfileset src="${dist.dir}/${initial.jarjared.jar}"/>
-            <zipfileset src="extlibs/jline-4.7.1.jar" excludes="META-INF/MANIFEST.MF"/>
-        </jar>
-        <!-- delete the intermediate .jar file -->
-        <delete>
-            <filelist dir="${dist.dir}">
-                <file name="${initial.jarjared.jar}"/>
-            </filelist>
-        </delete>
     </target>
 
-    <target name="jar-standalone" depends="jar-complete, copy-lib">
+    <import file="verification.xml"/>
+
+    <target name="jar-standalone" depends="verify, jar-complete, copy-lib">
         <jar destfile="${dist.dir}/${jython.standalone.jar}" update="${jar.update}">
             <zipfileset src="${dist.dir}/${jython.deploy.jar}"/>
             <fileset dir="${dist.dir}" includes="Lib/**" excludes="Lib/test/**" />
@@ -1234,6 +1228,7 @@ The text for an official release would continue like ...
                 <exclude name="callbacker_test.jar"/>
                 <exclude name="extlibs/antlr*.jar" />
                 <exclude name="extlibs/asm*.jar" />
+                <exclude name="extlibs/assertj*.jar" />
                 <exclude name="extlibs/jarjar*.jar" />
                 <exclude name="extlibs/junit*.jar" />
                 <exclude name="extlibs/opentest4j*.jar" />

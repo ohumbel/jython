@@ -1,0 +1,406 @@
+<!-- Verification of the jarjar repackaging -->
+<project name="verification" default="verify" basedir=".">
+
+    <import file="build.xml"/>
+
+    <target name="init-verification">
+        <property name="repackaged.jar" value="${dist.dir}/${jython.deploy.jar}"/>
+        <taskdef name="verify-bytecode" classname="org.python.util.verification.VerifyBytecodeTask">
+            <classpath refid="verification.anttasks.classpath"/>
+        </taskdef>
+    </target>
+
+    <target name="verify-antlr">
+        <property name="antlrExpectedPackage" value="org.python.antlr.runtime"/>
+        <property name="antlrForbiddenPackage" value="org.antlr.runtime"/>
+        <fail message="Verification failed: antlr runtime classes were not found in package ${antlrExpectedPackage} in ${repackaged.jar}">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="${antlrExpectedPackage}.Parser" classpath="${repackaged.jar}"/>
+                        <available classname="${antlrExpectedPackage}.Lexer" classpath="${repackaged.jar}"/>
+                        <available classname="${antlrExpectedPackage}.tree.CommonTree" classpath="${repackaged.jar}"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: antlr runtime classes were still found in package ${antlrForbiddenPackage} in ${repackaged.jar}">
+            <condition>
+                <or>
+                    <available classname="${antlrForbiddenPackage}.Parser" classpath="${repackaged.jar}"/>
+                    <available classname="${antlrForbiddenPackage}.Lexer" classpath="${repackaged.jar}"/>
+                    <available classname="${antlrForbiddenPackage}.tree.CommonTree" classpath="${repackaged.jar}"/>
+                </or>
+            </condition>
+        </fail>
+        <verify-bytecode jarFile="${repackaged.jar}"
+                         className="org.python.antlr.BaseParser"
+                         expectedPackage="${antlrExpectedPackage}"
+                         forbiddenPackage="${antlrForbiddenPackage}"
+        />
+    </target>
+
+    <target name="verify-asm">
+        <property name="asmExpectedPackage" value="org.python.objectweb.asm"/>
+        <property name="asmForbiddenPackage" value="org.objectweb.asm"/>
+        <fail message="Verification failed: asm runtime classes were not found in package ${asmExpectedPackage} in ${repackaged.jar}">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="${asmExpectedPackage}.ClassWriter" classpath="${repackaged.jar}"/>
+                        <available classname="${asmExpectedPackage}.ClassReader" classpath="${repackaged.jar}"/>
+                        <available classname="${asmExpectedPackage}.commons.Method" classpath="${repackaged.jar}"/>
+                        <available classname="${asmExpectedPackage}.commons.AdviceAdapter" classpath="${repackaged.jar}"/>
+                        <available classname="${asmExpectedPackage}.util.Textifier" classpath="${repackaged.jar}"/>
+                        <available classname="${asmExpectedPackage}.util.TraceMethodVisitor" classpath="${repackaged.jar}"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: asm runtime classes were still found in package ${asmForbiddenPackage} in ${repackaged.jar}">
+            <condition>
+                <or>
+                    <available classname="${asmForbiddenPackage}.ClassWriter" classpath="${repackaged.jar}"/>
+                    <available classname="${asmForbiddenPackage}.ClassReader" classpath="${repackaged.jar}"/>
+                    <available classname="${asmForbiddenPackage}.commons.Method" classpath="${repackaged.jar}"/>
+                    <available classname="${asmForbiddenPackage}.commons.AdviceAdapter" classpath="${repackaged.jar}"/>
+                    <available classname="${asmForbiddenPackage}.util.Textifier" classpath="${repackaged.jar}"/>
+                    <available classname="${asmForbiddenPackage}.util.TraceMethodVisitor" classpath="${repackaged.jar}"/>
+                </or>
+            </condition>
+        </fail>
+        <verify-bytecode jarFile="${repackaged.jar}"
+                         className="org.python.compiler.CodeCompiler"
+                         expectedPackage="${asmExpectedPackage}"
+                         forbiddenPackage="${asmrForbiddenPackage}"
+        />
+        <verify-bytecode jarFile="${repackaged.jar}"
+                         className="org.python.modules.jffi.AsmClassBuilder"
+                         expectedPackage="${asmExpectedPackage}"
+                         forbiddenPackage="${asmForbiddenPackage}"
+        />
+    </target>
+
+    <target name="verify-bouncycastle">
+        <property name="bouncycastleExpectedPackage" value="org.python.bouncycastle"/>
+        <property name="bouncycastleForbiddenPackage" value="org.bouncycastle"/>
+        <fail message="Verification failed: bouncycastle runtime classes were not found in package ${bouncycastleExpectedPackage} in ${repackaged.jar}">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="${bouncycastleExpectedPackage}.jce.provider.BouncyCastleProvider" classpath="${repackaged.jar}"/>
+                        <available classname="${bouncycastleExpectedPackage}.crypto.Digest" classpath="${repackaged.jar}"/>
+                        <available classname="${bouncycastleExpectedPackage}.asn1.ASN1Object" classpath="${repackaged.jar}"/>
+                        <available classname="${bouncycastleExpectedPackage}.cert.X509CertificateHolder" classpath="${repackaged.jar}"/>
+                        <available classname="${bouncycastleExpectedPackage}.cms.CMSSignedData" classpath="${repackaged.jar}"/>
+                        <available classname="${bouncycastleExpectedPackage}.pkcs.PKCS10CertificationRequest" classpath="${repackaged.jar}"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: bouncycastle runtime classes were still found in package ${bouncycastleForbiddenPackage} in ${repackaged.jar}">
+            <condition>
+                <or>
+                    <available classname="${bouncycastleForbiddenPackage}.jce.provider.BouncyCastleProvider" classpath="${repackaged.jar}"/>
+                    <available classname="${bouncycastleForbiddenPackage}.crypto.Digest" classpath="${repackaged.jar}"/>
+                    <available classname="${bouncycastleForbiddenPackage}.asn1.ASN1Object" classpath="${repackaged.jar}"/>
+                    <available classname="${bouncycastleForbiddenPackage}.cert.X509CertificateHolder" classpath="${repackaged.jar}"/>
+                    <available classname="${bouncycastleForbiddenPackage}.cms.CMSSignedData" classpath="${repackaged.jar}"/>
+                    <available classname="${bouncycastleForbiddenPackage}.pkcs.PKCS10CertificationRequest" classpath="${repackaged.jar}"/>
+                </or>
+            </condition>
+        </fail>
+        <!-- No calling bouncycastle verification (org.python.bouncycastle/org.bouncycastle imports only found in _sslcerts.py) -->
+    </target>
+
+    <target name="verify-commons-compress">
+        <property name="commonscompressExpectedPackage" value="org.python.apache.commons.compress"/>
+        <property name="commonscompressForbiddenPackage" value="org.apache.commons.compress"/>
+        <fail message="Verification failed: commons-compress runtime classes were not found in package ${commonscompressExpectedPackage} in ${repackaged.jar}">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="${commonscompressExpectedPackage}.archivers.ArchiveEntry" classpath="${repackaged.jar}"/>
+                        <available classname="${commonscompressExpectedPackage}.archivers.ArchiveStreamFactory" classpath="${repackaged.jar}"/>
+                        <available classname="${commonscompressExpectedPackage}.archivers.zip.ZipArchiveEntry" classpath="${repackaged.jar}"/>
+                        <available classname="${commonscompressExpectedPackage}.archivers.tar.TarArchiveEntry" classpath="${repackaged.jar}"/>
+                        <available classname="${commonscompressExpectedPackage}.compressors.CompressorStreamFactory" classpath="${repackaged.jar}"/>
+                        <available classname="${commonscompressExpectedPackage}.compressors.bzip2.BZip2CompressorInputStream" classpath="${repackaged.jar}"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: commons-compress runtime classes were still found in package ${commonscompressForbiddenPackage} in ${repackaged.jar}">
+            <condition>
+                <or>
+                    <available classname="${commonscompressForbiddenPackage}.archivers.ArchiveEntry" classpath="${repackaged.jar}"/>
+                    <available classname="${commonscompressForbiddenPackage}.archivers.ArchiveStreamFactory" classpath="${repackaged.jar}"/>
+                    <available classname="${commonscompressForbiddenPackage}.archivers.zip.ZipArchiveEntry" classpath="${repackaged.jar}"/>
+                    <available classname="${commonscompressForbiddenPackage}.archivers.tar.TarArchiveEntry" classpath="${repackaged.jar}"/>
+                    <available classname="${commonscompressForbiddenPackage}.compressors.CompressorStreamFactory" classpath="${repackaged.jar}"/>
+                    <available classname="${commonscompressForbiddenPackage}.compressors.bzip2.BZip2CompressorInputStream" classpath="${repackaged.jar}"/>
+                </or>
+            </condition>
+        </fail>
+        <verify-bytecode jarFile="${repackaged.jar}"
+                         className="org.python.modules.bz2.bz2"
+                         expectedPackage="${commonscompressExpectedPackage}"
+                         forbiddenPackage="${commonscompressForbiddenPackage}"
+        />
+    </target>
+
+    <target name="verify-commons-io">
+        <property name="commonsioExpectedPackage" value="org.python.apache.commons.io"/>
+        <property name="commonsioForbiddenPackage" value="org.apache.commons.io"/>
+        <fail message="Verification failed: commons-io runtime classes were not found in package ${commonsioExpectedPackage} in ${repackaged.jar}">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="${commonsioExpectedPackage}.IOUtils" classpath="${repackaged.jar}"/>
+                        <available classname="${commonsioExpectedPackage}.FileUtils" classpath="${repackaged.jar}"/>
+                        <available classname="${commonsioExpectedPackage}.FilenameUtils" classpath="${repackaged.jar}"/>
+                        <available classname="${commonsioExpectedPackage}.input.AutoCloseInputStream" classpath="${repackaged.jar}"/>
+                        <available classname="${commonsioExpectedPackage}.output.ByteArrayOutputStream" classpath="${repackaged.jar}"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: commons-io runtime classes were still found in package ${commonsioForbiddenPackage} in ${repackaged.jar}">
+            <condition>
+                <or>
+                    <available classname="${commonsioForbiddenPackage}.IOUtils" classpath="${repackaged.jar}"/>
+                    <available classname="${commonsioForbiddenPackage}.FileUtils" classpath="${repackaged.jar}"/>
+                    <available classname="${commonsioForbiddenPackage}.FilenameUtils" classpath="${repackaged.jar}"/>
+                    <available classname="${commonsioForbiddenPackage}.input.AutoCloseInputStream" classpath="${repackaged.jar}"/>
+                    <available classname="${commonsioForbiddenPackage}.output.ByteArrayOutputStream" classpath="${repackaged.jar}"/>
+                </or>
+            </condition>
+        </fail>
+        <verify-bytecode jarFile="${repackaged.jar}"
+                         className="${commonscompressExpectedPackage}.compressors.bzip2.BZip2CompressorInputStream"
+                         expectedPackage="${commonsioExpectedPackage}"
+                         forbiddenPackage="${commonsioForbiddenPackage}"
+        />
+    </target>
+
+    <target name="verify-google">
+        <property name="googleExpectedPackage" value="org.python.google"/>
+        <property name="googleForbiddenPackage" value="com.google"/>
+        <fail message="Verification failed: google runtime classes were not found in package ${googleExpectedPackage} in ${repackaged.jar}">
+            <condition>
+                <not>
+                    <and>
+                        <!-- failureaccess -->
+                        <available classname="${googleExpectedPackage}.common.util.concurrent.internal.InternalFutureFailureAccess" classpath="${repackaged.jar}"/>
+                        <available classname="${googleExpectedPackage}.common.util.concurrent.internal.InternalFutures" classpath="${repackaged.jar}"/>
+                        <!-- guava -->
+                        <available classname="${googleExpectedPackage}.common.base.CharMatcher" classpath="${repackaged.jar}"/>
+                        <available classname="${googleExpectedPackage}.common.collect.ImmutableList" classpath="${repackaged.jar}"/>
+                        <available classname="${googleExpectedPackage}.common.io.ByteStreams" classpath="${repackaged.jar}"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: google runtime classes were still found in package ${googleForbiddenPackage} in ${repackaged.jar}">
+            <condition>
+                <or>
+                    <!-- failureaccess -->
+                    <available classname="${googleForbiddenPackage}.common.util.concurrent.internal.InternalFutureFailureAccess" classpath="${repackaged.jar}"/>
+                    <available classname="${googleForbiddenPackage}.common.util.concurrent.internal.InternalFutures" classpath="${repackaged.jar}"/>
+                    <!-- guava -->
+                    <available classname="${googleForbiddenPackage}.common.base.CharMatcher" classpath="${repackaged.jar}"/>
+                    <available classname="${googleForbiddenPackage}.common.collect.ImmutableList" classpath="${repackaged.jar}"/>
+                    <available classname="${googleForbiddenPackage}.common.io.ByteStreams" classpath="${repackaged.jar}"/>
+                </or>
+            </condition>
+        </fail>
+        <verify-bytecode jarFile="${repackaged.jar}"
+                         className="org.python.core.PyBaseCode"
+                         expectedPackage="${googleExpectedPackage}"
+                         forbiddenPackage="${googleForbiddenPackage}"
+        />
+    </target>
+
+    <target name="verify-icu4j">
+        <property name="icu4jExpectedPackage" value="org.python.icu"/>
+        <property name="icu4jForbiddenPackage" value="com.ibm.icu"/>
+        <fail message="Verification failed: icu4j runtime classes were not found in package ${icu4jExpectedPackage} in ${repackaged.jar}">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="${icu4jExpectedPackage}.text.StringPrep" classpath="${repackaged.jar}"/>
+                        <available classname="${icu4jExpectedPackage}.text.DateFormat" classpath="${repackaged.jar}"/>
+                        <available classname="${icu4jExpectedPackage}.util.ULocale" classpath="${repackaged.jar}"/>
+                        <available classname="${icu4jExpectedPackage}.util.Calendar" classpath="${repackaged.jar}"/>
+                        <available classname="${icu4jExpectedPackage}.util.TimeZone" classpath="${repackaged.jar}"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: icu4j runtime classes were still found in package ${icu4jForbiddenPackage} in ${repackaged.jar}">
+            <condition>
+                <or>
+                    <available classname="${icu4jForbiddenPackage}.text.StringPrep" classpath="${repackaged.jar}"/>
+                    <available classname="${icu4jForbiddenPackage}.text.DateFormat" classpath="${repackaged.jar}"/>
+                    <available classname="${icu4jForbiddenPackage}.util.ULocale" classpath="${repackaged.jar}"/>
+                    <available classname="${icu4jForbiddenPackage}.util.Calendar" classpath="${repackaged.jar}"/>
+                    <available classname="${icu4jForbiddenPackage}.util.TimeZone" classpath="${repackaged.jar}"/>
+                </or>
+            </condition>
+        </fail>
+        <!-- no calling icu4j verification (org.python.icu/com.ibm.icu imports only found in idna.py and unicodedata.py) -->
+    </target>
+
+    <target name="verify-netty">
+        <property name="nettyExpectedPackage" value="org.python.netty"/>
+        <property name="nettyForbiddenPackage" value="io.netty"/>
+        <fail message="Verification failed: netty runtime classes were not found in package ${nettyExpectedPackage} in ${repackaged.jar}">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="${nettyExpectedPackage}.buffer.ByteBuf" classpath="${repackaged.jar}"/>
+                        <available classname="${nettyExpectedPackage}.handler.codec.ByteToMessageDecoder" classpath="${repackaged.jar}"/>
+                        <available classname="${nettyExpectedPackage}.util.HashedWheelTimer" classpath="${repackaged.jar}"/>
+                        <available classname="${nettyExpectedPackage}.handler.ssl.SslHandler" classpath="${repackaged.jar}"/>
+                        <available classname="${nettyExpectedPackage}.resolver.AddressResolver" classpath="${repackaged.jar}"/>
+                        <available classname="${nettyExpectedPackage}.channel.Channel" classpath="${repackaged.jar}"/>
+                        <available classname="${nettyExpectedPackage}.channel.unix.DomainSocketAddress" classpath="${repackaged.jar}"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: netty runtime classes were still found in package ${nettyForbiddenPackage} in ${repackaged.jar}">
+            <condition>
+                <or>
+                    <available classname="${nettyForbiddenPackage}.buffer.ByteBuf" classpath="${repackaged.jar}"/>
+                    <available classname="${nettyForbiddenPackage}.handler.codec.ByteToMessageDecoder" classpath="${repackaged.jar}"/>
+                    <available classname="${nettyForbiddenPackage}.util.HashedWheelTimer" classpath="${repackaged.jar}"/>
+                    <available classname="${nettyForbiddenPackage}.handler.ssl.SslHandler" classpath="${repackaged.jar}"/>
+                    <available classname="${nettyForbiddenPackage}.resolver.AddressResolver" classpath="${repackaged.jar}"/>
+                    <available classname="${nettyForbiddenPackage}.channel.Channel" classpath="${repackaged.jar}"/>
+                    <available classname="${nettyForbiddenPackage}.channel.unix.DomainSocketAddress" classpath="${repackaged.jar}"/>
+                </or>
+            </condition>
+        </fail>
+        <!-- no calling netty verification (org.python.netty/io.netty imports only found in ssl.py, _sslcerts.py and _socket.py) -->
+    </target>
+
+    <target name="verify-sizeof">
+        <property name="sizeofExpectedPackage" value="org.python.sizeof"/>
+        <property name="sizeofForbiddenPackage" value="com.carrotsearch.sizeof"/>
+        <fail message="Verification failed: sizeof runtime classes were not found in package ${sizeofExpectedPackage} in ${repackaged.jar}">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="${sizeofExpectedPackage}.RamUsageEstimator" classpath="${repackaged.jar}"/>
+                        <available classname="${sizeofExpectedPackage}.ObjectTree" classpath="${repackaged.jar}"/>
+                        <available classname="${sizeofExpectedPackage}.BlackMagic" classpath="${repackaged.jar}"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: sizeof runtime classes were still found in package ${sizeofForbiddenPackage} in ${repackaged.jar}">
+            <condition>
+                <or>
+                    <available classname="${sizeofForbiddenPackage}.RamUsageEstimator" classpath="${repackaged.jar}"/>
+                    <available classname="${sizeofForbiddenPackage}.ObjectTree" classpath="${repackaged.jar}"/>
+                    <available classname="${sizeofForbiddenPackage}.BlackMagic" classpath="${repackaged.jar}"/>
+                </or>
+            </condition>
+        </fail>
+        <verify-bytecode jarFile="${repackaged.jar}"
+                         className="org.python.core.PySystemState"
+                         expectedPackage="${sizeofExpectedPackage}"
+                         forbiddenPackage="${sizeofForbiddenPackage}"
+        />
+    </target>
+
+    <target name="verify-xerces">
+        <property name="xercesExpectedPackage" value="org.python.apache.xerces"/>
+        <property name="xercesForbiddenPackage" value="org.apache.xerces"/>
+        <fail message="Verification failed: xerces runtime classes were not found in package ${xercesExpectedPackage} in ${repackaged.jar}">
+            <condition>
+                <not>
+                    <and>
+                        <available classname="${xercesExpectedPackage}.parsers.SAXParser" classpath="${repackaged.jar}"/>
+                        <available classname="${xercesExpectedPackage}.dom.DocumentImpl" classpath="${repackaged.jar}"/>
+                        <!-- at the moment no imports of these found, but repackage rules present: -->
+                        <available classname="org.python.apache.xml.serialize.HTMLSerializer" classpath="${repackaged.jar}"/>
+                        <available classname="org.python.apache.wml.WMLElement" classpath="${repackaged.jar}"/>
+                        <available classname="org.python.apache.html.dom.HTMLLinkElementImpl" classpath="${repackaged.jar}"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <fail message="Verification failed: xerces runtime classes were still found in package ${xercesForbiddenPackage} in ${repackaged.jar}">
+            <condition>
+                <or>
+                    <available classname="${xercesForbiddenPackage}.parsers.SAXParser" classpath="${repackaged.jar}"/>
+                    <available classname="${xercesForbiddenPackage}.dom.DocumentImpl" classpath="${repackaged.jar}"/>
+                    <!-- at the moment no imports of these found, but repackage rules present: -->
+                    <available classname="org.apache.xml.serialize.HTMLSerializer" classpath="${repackaged.jar}"/>
+                    <available classname="org.apache.wml.WMLElement" classpath="${repackaged.jar}"/>
+                    <available classname="org.apache.html.dom.HTMLLinkElementImpl" classpath="${repackaged.jar}"/>
+                </or>
+            </condition>
+        </fail>
+        <!-- no calling xerces verification (org.python.apache.xerces/org.apache.xerces imports only found in expat.py) -->
+    </target>
+
+    <target name="verify-as-is">
+        <fail message="Verification failed: As-is library classes or native resources were not found in original packages in ${repackaged.jar}">
+            <condition>
+                <not>
+                    <and>
+                        <!-- jffi -->
+                        <available classname="com.kenai.jffi.Foreign" classpath="${repackaged.jar}"/>
+                        <available classname="com.kenai.jffi.Library" classpath="${repackaged.jar}"/>
+                        <available classname="com.kenai.jffi.Type" classpath="${repackaged.jar}"/>
+                        <!-- jffi-native -->
+                        <available resource="jni/Darwin/libjffi-1.2.jnilib" classpath="${repackaged.jar}"/>
+                        <available resource="jni/x86_64-Linux/libjffi-1.2.so" classpath="${repackaged.jar}"/>
+                        <available resource="jni/x86_64-Windows/jffi-1.2.dll" classpath="${repackaged.jar}"/>
+                        <!-- jnr-constants -->
+                        <available classname="jnr.constants.Constant" classpath="${repackaged.jar}"/>
+                        <available classname="jnr.constants.PlatformConstants" classpath="${repackaged.jar}"/>
+                        <available classname="jnr.constants.platform.Errno" classpath="${repackaged.jar}"/>
+                        <!-- jnr-ffi -->
+                        <available classname="jnr.ffi.LibraryLoader" classpath="${repackaged.jar}"/>
+                        <available classname="jnr.ffi.Pointer" classpath="${repackaged.jar}"/>
+                        <available classname="jnr.ffi.Struct" classpath="${repackaged.jar}"/>
+                        <!-- jnr-netdb -->
+                        <available classname="jnr.netdb.Protocol" classpath="${repackaged.jar}"/>
+                        <available classname="jnr.netdb.Service" classpath="${repackaged.jar}"/>
+                        <available classname="jnr.netdb.ProtocolsDB" classpath="${repackaged.jar}"/>
+                        <!-- jnr-posix -->
+                        <available classname="jnr.posix.POSIX" classpath="${repackaged.jar}"/>
+                        <available classname="jnr.posix.POSIXFactory" classpath="${repackaged.jar}"/>
+                        <available classname="jnr.posix.FileStat" classpath="${repackaged.jar}"/>
+                        <!-- jline -->
+                        <available classname="org.jline.terminal.Terminal" classpath="${repackaged.jar}"/>
+                        <available classname="org.jline.terminal.TerminalBuilder" classpath="${repackaged.jar}"/>
+                        <available classname="org.jline.reader.LineReader" classpath="${repackaged.jar}"/>
+                        <available classname="org.jline.builtins.Commands" classpath="${repackaged.jar}"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <!-- no calling verification -->
+    </target>
+
+    <target name="verify" depends="jar-complete, 
+        init-verification, 
+        verify-antlr, 
+        verify-asm, 
+        verify-bouncycastle, 
+        verify-commons-compress,
+        verify-commons-io,
+        verify-google,
+        verify-icu4j,
+        verify-netty,
+        verify-sizeof,
+        verify-xerces,
+        verify-as-is"
+    />
+
+</project>

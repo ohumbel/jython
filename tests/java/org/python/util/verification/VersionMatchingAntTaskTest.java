@@ -1,12 +1,12 @@
-package org.python.util;
+package org.python.util.verification;
 
 import static java.nio.file.Files.exists;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.python.util.VersionMatchingAntTask.calculateGradleArtefacts;
-import static org.python.util.VersionMatchingAntTask.checkAntArtefact;
-import static org.python.util.VersionMatchingAntTask.unquote;
+import static org.python.util.verification.VersionMatchingAntTask.calculateGradleArtefacts;
+import static org.python.util.verification.VersionMatchingAntTask.checkAntArtefact;
+import static org.python.util.verification.VersionMatchingAntTask.unquote;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
@@ -28,13 +28,19 @@ import org.junit.jupiter.params.provider.MethodSource;
 
 class VersionMatchingAntTaskTest {
 
+    static Set<String> antArtefacts = new HashSet<>();
+
     private VersionMatchingAntTask task;
 
     @BeforeEach
     void setUp() throws Exception {
         task = new VersionMatchingAntTask();
         setLocationToBuildXml();
+        // add all ant artefacts to a static collection (for parameterized tests
+        antArtefacts.addAll(task.parseAntArtefacts());
     }
+
+
 
     @Test
     void testGetLocation() {
@@ -47,7 +53,7 @@ class VersionMatchingAntTaskTest {
     void testParseGradleAretfacts() throws IOException {
         Set<String> gradleArtefacts = task.parseGradleArtefacts();
         assertNotNull(gradleArtefacts);
-        assertEquals(39, gradleArtefacts.size());
+        assertEquals(42, gradleArtefacts.size());
     }
 
     @Test
@@ -55,11 +61,13 @@ class VersionMatchingAntTaskTest {
         // these are live artefacts - replace when upgrading
         Set<String> expectedAntArtefacts = Set.of(//
                         "ant-1.10.18.jar", //
+                        "ant-jarjar-1.18.1.jar", // "
                         "antlr-complete-3.5.3.jar", //
                         "antlr-runtime-3.5.3.jar", //
                         "asm-9.11.1.jar", //
                         "asm-commons-9.11.1.jar", //
                         "asm-util-9.11.1.jar", //
+                        "assertj-core-3.27.7.jar", // "
                         "bcpkix-jdk18on-1.87.jar", //
                         "bcprov-jdk18on-1.87.jar", //
                         "commons-compress-1.28.0.jar", //
@@ -68,6 +76,7 @@ class VersionMatchingAntTaskTest {
                         "guava-33.8.0-jre.jar", //
                         "icu4j-79.1.jar", //
                         "jakarta.servlet-api-6.1.0.jar", //
+                        "jarjar-1.18.1.jar", //
                         "java-sizeof-0.0.5.jar", //
                         "jdbc-15.0.1.4.jar", //
                         "jffi-1.4.7-native.jar", //
@@ -98,7 +107,6 @@ class VersionMatchingAntTaskTest {
                         "xercesImpl-2.12.2.jar");
         Set<String> antArtefacts = task.parseAntArtefacts();
         assertEquals(expectedAntArtefacts, antArtefacts);
-
     }
 
     @Test
@@ -123,6 +131,33 @@ class VersionMatchingAntTaskTest {
         } catch (BuildException be) {
             assertEquals("Missing artefact name format(s) for 'rev_unknown'", be.getMessage());
         }
+    }
+    
+    @ParameterizedTest
+    @MethodSource("provideAntArtefacts")
+    void testCheckAntArtefact(String antArtefact) throws IOException {
+        checkAntArtefact(antArtefact, antArtefacts);
+    }
+
+    private static Stream<Arguments> provideAntArtefacts() throws IOException {
+        return antArtefacts.stream().sorted().map(a -> Arguments.of(a));
+    }
+
+    @ParameterizedTest
+    @MethodSource("provideMissingAntArtefacts")
+    void testCheckAntArtefactMissingVersion(String missingAntArtefact) throws IOException {
+        try {
+            checkAntArtefact(missingAntArtefact, antArtefacts);
+        } catch (BuildException be) {
+            assertEquals(String.format("Gradle artefact '%s' is missing from build.xml. " + //
+                            "Please synchronize extlibs and build.xml with libs.versions.toml.", //
+                            missingAntArtefact), //
+                            be.getMessage());
+        }
+    }
+
+    private static Stream<Arguments> provideMissingAntArtefacts() throws IOException {
+        return antArtefacts.stream().sorted().map(a -> Arguments.of(a.substring(0, a.length() - 4) + ".999.jar"));
     }
 
     @ParameterizedTest
