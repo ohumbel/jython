@@ -37,13 +37,13 @@
     <classpathentry kind="lib" path="extlibs/junit-platform-commons-6.1.3.jar"/>
     <classpathentry kind="lib" path="extlibs/junit-platform-engine-6.1.3.jar"/>
     <classpathentry kind="lib" path="extlibs/junit-platform-launcher-6.1.3.jar"/>
-    <classpathentry kind="lib" path="extlibs/netty-buffer-4.2.21.Final.jar"/>
-    <classpathentry kind="lib" path="extlibs/netty-codec-base-4.2.21.Final.jar"/>
-    <classpathentry kind="lib" path="extlibs/netty-common-4.2.21.Final.jar"/>
-    <classpathentry kind="lib" path="extlibs/netty-handler-4.2.21.Final.jar"/>
-    <classpathentry kind="lib" path="extlibs/netty-resolver-4.2.21.Final.jar"/>
-    <classpathentry kind="lib" path="extlibs/netty-transport-4.2.21.Final.jar"/>
-    <classpathentry kind="lib" path="extlibs/netty-transport-native-unix-common-4.2.21.Final.jar"/>
+    <classpathentry kind="lib" path="extlibs/netty-buffer-4.2.22.Final.jar"/>
+    <classpathentry kind="lib" path="extlibs/netty-codec-base-4.2.22.Final.jar"/>
+    <classpathentry kind="lib" path="extlibs/netty-common-4.2.22.Final.jar"/>
+    <classpathentry kind="lib" path="extlibs/netty-handler-4.2.22.Final.jar"/>
+    <classpathentry kind="lib" path="extlibs/netty-resolver-4.2.22.Final.jar"/>
+    <classpathentry kind="lib" path="extlibs/netty-transport-4.2.22.Final.jar"/>
+    <classpathentry kind="lib" path="extlibs/netty-transport-native-unix-common-4.2.22.Final.jar"/>
     <classpathentry kind="lib" path="extlibs/ojdbc8-23.26.4.0.0.jar"/>
     <classpathentry kind="lib" path="extlibs/opentest4j-1.3.0.jar"/>
     <classpathentry kind="output" path="build/classes"/>

@@ -85,13 +85,13 @@ class VersionMatchingAntTaskTest {
                         "junit-platform-engine-6.1.3.jar", //
                         "junit-platform-launcher-6.1.3.jar", //
                         "mysql-connector-j-9.7.0.jar", //
-                        "netty-buffer-4.2.21.Final.jar", //
-                        "netty-codec-base-4.2.21.Final.jar", //
-                        "netty-common-4.2.21.Final.jar", //
-                        "netty-handler-4.2.21.Final.jar", //
-                        "netty-resolver-4.2.21.Final.jar", //
-                        "netty-transport-4.2.21.Final.jar", //
-                        "netty-transport-native-unix-common-4.2.21.Final.jar", //
+                        "netty-buffer-4.2.22.Final.jar", //
+                        "netty-codec-base-4.2.22.Final.jar", //
+                        "netty-common-4.2.22.Final.jar", //
+                        "netty-handler-4.2.22.Final.jar", //
+                        "netty-resolver-4.2.22.Final.jar", //
+                        "netty-transport-4.2.22.Final.jar", //
+                        "netty-transport-native-unix-common-4.2.22.Final.jar", //
                         "ojdbc8-23.26.4.0.0.jar", //
                         "opentest4j-1.3.0.jar", //
                         "postgresql-42.7.13.jar", //
