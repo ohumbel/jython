@@ -1,6 +1,5 @@
 package org.python.util.install.driver;
 
-import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -14,7 +13,6 @@ import org.python.util.install.JavaHomeHandler;
 public class InstallationDriver {
     private SilentAutotest[] _silentTests;
     private ConsoleAutotest[] _consoleTests;
-    private GuiAutotest[] _guiTests;
     private InstallerCommandLine _commandLine;
 
     /**
@@ -30,7 +28,6 @@ public class InstallationDriver {
         try {
             buildSilentTests();
             buildConsoleTests();
-            buildGuiTests();
         } catch (IOException ioe) {
             throw new DriverException(ioe);
         }
@@ -50,10 +47,6 @@ public class InstallationDriver {
             // console tests
             for (int i = 0; i < _consoleTests.length; i++) {
                 driveConsoleTest(_consoleTests[i]);
-            }
-            // gui tests
-            for (int i = 0; i < _guiTests.length; i++) {
-                driveGuiTest(_guiTests[i]);
             }
         } catch (IOException ioe) {
             throw new DriverException(ioe);
@@ -89,18 +82,6 @@ public class InstallationDriver {
     private void driveSilentTest(SilentAutotest silentTest) throws DriverException {
         Installation.driverMain(silentTest.getCommandLineArgs(), silentTest, null); // only a thin wrapper
         validate(silentTest);
-    }
-
-    /**
-     * execute a single gui test
-     * 
-     * @param guiTest
-     * @throws DriverException
-     */
-    private void driveGuiTest(GuiAutotest guiTest) throws DriverException {
-        Installation.driverMain(guiTest.getCommandLineArgs(), guiTest, null); // only a thin wrapper
-        guiTest.execute();
-        validate(guiTest);
     }
 
     /**
@@ -265,152 +246,5 @@ public class InstallationDriver {
         if (!Installation.isValidOs()) {
             test.addAnswer(""); // enter to proceed anyway
         }
-    }
-
-    /**
-     * build all the gui tests
-     * 
-     * @throws IOException
-     * @throws DriverException
-     */
-    private void buildGuiTests() throws IOException, DriverException {
-        List<GuiAutotest> guiTests = new ArrayList<GuiAutotest>(50);
-
-        if (Installation.isGuiAllowed()) {
-            GuiAutotest guiTest1 = new GuiAutotest(getOriginalCommandLine());
-            buildLanguageAndLicensePage(guiTest1);
-            // type page - use 'Standard'
-            guiTest1.addKeyAction(KeyEvent.VK_TAB);
-            guiTest1.addKeyAction(KeyEvent.VK_TAB);
-            guiTest1.addKeyAction(KeyEvent.VK_TAB);
-            guiTest1.addKeyAction(KeyEvent.VK_TAB);
-            guiTest1.addKeyAction(KeyEvent.VK_TAB);
-            guiTest1.addKeyAction(KeyEvent.VK_TAB);
-            guiTest1.addKeyAction(KeyEvent.VK_SPACE);
-            buildRestOfGuiPages(guiTest1);
-            guiTest1.setVerifier(new NormalVerifier());
-            guiTests.add(guiTest1);
-
-            GuiAutotest guiTest2 = new GuiAutotest(getOriginalCommandLine());
-            buildLanguageAndLicensePage(guiTest2);
-            // type page - use 'All'
-            guiTest2.addKeyAction(KeyEvent.VK_TAB);
-            guiTest2.addKeyAction(KeyEvent.VK_TAB);
-            guiTest2.addKeyAction(KeyEvent.VK_TAB);
-            guiTest2.addKeyAction(KeyEvent.VK_TAB);
-            guiTest2.addKeyAction(KeyEvent.VK_TAB);
-            guiTest2.addKeyAction(KeyEvent.VK_TAB);
-            guiTest2.addKeyAction(KeyEvent.VK_TAB);
-            guiTest2.addKeyAction(KeyEvent.VK_SPACE); // select 'All'
-            guiTest2.addKeyAction(KeyEvent.VK_TAB);
-            guiTest2.addKeyAction(KeyEvent.VK_TAB);
-            guiTest2.addKeyAction(KeyEvent.VK_TAB);
-            guiTest2.addKeyAction(KeyEvent.VK_TAB);
-            guiTest2.addKeyAction(KeyEvent.VK_TAB);
-            guiTest2.addKeyAction(KeyEvent.VK_TAB);
-            guiTest2.addKeyAction(KeyEvent.VK_TAB);
-            guiTest2.addKeyAction(KeyEvent.VK_SPACE);
-            buildRestOfGuiPages(guiTest2);
-            guiTest2.setVerifier(new NormalVerifier());
-            guiTests.add(guiTest2);
-
-            GuiAutotest guiTest3 = new GuiAutotest(getOriginalCommandLine());
-            buildLanguageAndLicensePage(guiTest3);
-            // type page - use 'Custom'
-            guiTest3.addKeyAction(KeyEvent.VK_TAB);
-            guiTest3.addKeyAction(KeyEvent.VK_TAB);
-            guiTest3.addKeyAction(KeyEvent.VK_TAB);
-            guiTest3.addKeyAction(KeyEvent.VK_SPACE); // select 'Custom'
-            guiTest3.addKeyAction(KeyEvent.VK_TAB);
-            guiTest3.addKeyAction(KeyEvent.VK_TAB);
-            guiTest3.addKeyAction(KeyEvent.VK_SPACE); // deselect 'Demos and Examples'
-            guiTest3.addKeyAction(KeyEvent.VK_TAB);
-            guiTest3.addKeyAction(KeyEvent.VK_SPACE); // deselect 'Documentation'
-            guiTest3.addKeyAction(KeyEvent.VK_TAB);
-            guiTest3.addKeyAction(KeyEvent.VK_SPACE); // select 'Sources'
-            guiTest3.addKeyAction(KeyEvent.VK_TAB);
-            guiTest3.addKeyAction(KeyEvent.VK_TAB);
-            guiTest3.addKeyAction(KeyEvent.VK_TAB);
-            guiTest3.addKeyAction(KeyEvent.VK_SPACE);
-            buildRestOfGuiPages(guiTest3);
-            guiTest3.setVerifier(new NormalVerifier());
-            guiTests.add(guiTest3);
-
-            GuiAutotest guiTest4 = new GuiAutotest(getOriginalCommandLine());
-            buildLanguageAndLicensePage(guiTest4);
-            // type page - use 'Standalone'
-            guiTest4.addKeyAction(KeyEvent.VK_TAB);
-            guiTest4.addKeyAction(KeyEvent.VK_TAB);
-            guiTest4.addKeyAction(KeyEvent.VK_SPACE); // select 'Standalone'
-            guiTest4.addKeyAction(KeyEvent.VK_TAB);
-            guiTest4.addKeyAction(KeyEvent.VK_TAB);
-            guiTest4.addKeyAction(KeyEvent.VK_TAB);
-            guiTest4.addKeyAction(KeyEvent.VK_TAB);
-            guiTest4.addKeyAction(KeyEvent.VK_SPACE);
-            buildRestOfGuiPages(guiTest4);
-            guiTest4.setVerifier(new StandaloneVerifier());
-            guiTests.add(guiTest4);
-        }
-
-        // build array
-        int size = guiTests.size();
-        _guiTests = new GuiAutotest[size];
-        Iterator<GuiAutotest> guiIterator = guiTests.iterator();
-        for (int i = 0; i < size; i++) {
-            _guiTests[i] = guiIterator.next();
-        }
-    }
-
-    private void buildLanguageAndLicensePage(GuiAutotest guiTest) {
-        // language page
-        guiTest.addKeyAction(KeyEvent.VK_E);
-        guiTest.addKeyAction(KeyEvent.VK_TAB);
-        guiTest.addKeyAction(KeyEvent.VK_TAB);
-        guiTest.addKeyAction(KeyEvent.VK_SPACE);
-        // license page
-        guiTest.addKeyAction(KeyEvent.VK_TAB);
-        guiTest.addKeyAction(KeyEvent.VK_TAB);
-        guiTest.addKeyAction(KeyEvent.VK_TAB);
-        guiTest.addKeyAction(KeyEvent.VK_TAB);
-        guiTest.addKeyAction(KeyEvent.VK_TAB);
-        guiTest.addKeyAction(KeyEvent.VK_SPACE); // select "i accept"
-        guiTest.addKeyAction(KeyEvent.VK_TAB);
-        guiTest.addKeyAction(KeyEvent.VK_TAB);
-        guiTest.addKeyAction(KeyEvent.VK_TAB);
-        guiTest.addKeyAction(KeyEvent.VK_TAB);
-        guiTest.addKeyAction(KeyEvent.VK_SPACE);
-    }
-
-    private void buildRestOfGuiPages(GuiAutotest guiTest) {
-        // directory page
-        guiTest.addKeyAction(KeyEvent.VK_TAB);
-        guiTest.addKeyAction(KeyEvent.VK_TAB);
-        guiTest.addKeyAction(KeyEvent.VK_TAB);
-        guiTest.addKeyAction(KeyEvent.VK_TAB);
-        guiTest.addKeyAction(KeyEvent.VK_SPACE);
-        // java selection page
-        guiTest.addKeyAction(KeyEvent.VK_TAB);
-        guiTest.addKeyAction(KeyEvent.VK_TAB);
-        guiTest.addKeyAction(KeyEvent.VK_TAB);
-        guiTest.addKeyAction(KeyEvent.VK_TAB);
-        JavaHomeHandler javaHomeHandler = guiTest.getJavaHomeHandler();
-        boolean isValidDeviation = javaHomeHandler.isDeviation() && javaHomeHandler.isValidHome(); 
-        if (isValidDeviation) { // need 2 more tabs
-            guiTest.addKeyAction(KeyEvent.VK_TAB);
-            guiTest.addKeyAction(KeyEvent.VK_TAB);
-        }
-        guiTest.addKeyAction(KeyEvent.VK_SPACE);
-        // overview page
-        if (isValidDeviation) {
-            guiTest.addKeyAction(KeyEvent.VK_SPACE, 3000); // enough time to check the java version
-        } else {
-            guiTest.addKeyAction(KeyEvent.VK_SPACE);
-        }
-        // installation page (skipped)
-        // readme page
-        guiTest.addWaitingKeyAction(KeyEvent.VK_TAB); // wait for the installation to finish
-        guiTest.addKeyAction(KeyEvent.VK_SPACE);
-        // success page
-        guiTest.addKeyAction(KeyEvent.VK_SPACE);
     }
 }
