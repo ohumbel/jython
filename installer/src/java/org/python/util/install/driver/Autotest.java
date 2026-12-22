@@ -149,12 +149,12 @@ public abstract class Autotest implements InstallationListener {
     /**
      * set the verifier
      */
-    protected void setVerifier(Verifier verifier) {
+    protected final void setVerifier(Verifier verifier) {
         _verifier = verifier;
         _verifier.setTargetDir(getTargetDir());
     }
 
-    protected Verifier getVerifier() {
+    protected final Verifier getVerifier() {
         return _verifier;
     }
 
