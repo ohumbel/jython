@@ -212,10 +212,10 @@ public class JarInstaller {
                 numberOfEntries += 70;
             }
             if (installationType.installDocumentation()) {
-                numberOfEntries += 500;
+                numberOfEntries += 600;
             }
             if (installationType.installSources()) {
-                numberOfEntries += 1000;
+                numberOfEntries += 1200;
             }
             if (installationType.ensurepip()) {
                 numberOfEntries += 2000;
