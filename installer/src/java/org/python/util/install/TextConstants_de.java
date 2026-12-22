@@ -25,7 +25,7 @@ public class TextConstants_de extends ListResourceBundle implements TextKeys, Un
         { DO_NOT_ACCEPT, "Nein, ich akzeptiere nicht" }, // license
         { EMPTY_TARGET_DIRECTORY, "Das Zielverzeichnis darf nicht leer sein" }, // error
         { ENGLISH, "Englisch" }, // language
-        { ENSUREPIP, "Installieren pip und setuptools"},
+        { ENSUREPIP, "Installation von pip und setuptools" },
         { ERROR, "Fehler" }, // error
         { ERROR_ACCESS_JARFILE, "Problem beim Zugriff auf das jar File" }, // error
         { FINISH, "Beenden" }, // button
@@ -126,7 +126,7 @@ public class TextConstants_de extends ListResourceBundle implements TextKeys, Un
         { C_SELECT_LANGUAGE, "Bitte waehlen Sie Ihre Sprache" }, // language
         { C_SILENT_INSTALLATION, "Die Installation wird ohne Benutzerinteraktion ausgefuehrt" }, // installation mode
         { C_STANDALONE, "Standalone (ein ausfuehrbares .jar File)" }, //installation mode
-        { C_STANDARD, "Standard (Kern, Bibliotheksmodule, Demos und Beispiele, Dokumentation)" }, // installation type
+        { C_STANDARD, "Standard (Kern, Bibliotheksmodule, Demos und Beispiele, Dokumentation, ensurepip)" }, // installation type
         { C_SUCCESS, "Sie haben Jython {0} erfolgreich im Verzeichnis {1} installiert." }, // final
         { C_SUMMARY, "Zusammenfassung:" }, // summary
         { C_TO_CURRENT_JAVA, "Warnung: Wechsel zum aktuellen JDK wegen Fehler: {0}." }, // warning
