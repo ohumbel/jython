@@ -113,26 +113,28 @@ public class InstallationDriver {
      */
     private List<SilentAutotest> buildSilentTests() throws IOException, DriverException {
         List<SilentAutotest> silentTestList = new ArrayList<>();
+        InstallerCommandLine originalCommandLine = getOriginalCommandLine();
+        boolean isVerbose = originalCommandLine.hasVerboseOption();
 
-        SilentAutotest test1 = new SilentAutotest(getOriginalCommandLine());
+        SilentAutotest test1 = new SilentAutotest(originalCommandLine);
         String[] arguments = new String[] { "-s" };
         test1.setCommandLineArgs(arguments);
         test1.addAdditionalArguments(); // this also adds target directory
-        test1.setVerifier(new NormalVerifier());
+        test1.setVerifier(new NormalVerifier(isVerbose));
         silentTestList.add(test1);
 
-        SilentAutotest test2 = new SilentAutotest(getOriginalCommandLine());
+        SilentAutotest test2 = new SilentAutotest(originalCommandLine);
         arguments = new String[] { "-s", "-t", "minimum" };
         test2.setCommandLineArgs(arguments);
         test2.addAdditionalArguments();
-        test2.setVerifier(new NormalVerifier());
+        test2.setVerifier(new NormalVerifier(isVerbose));
         silentTestList.add(test2);
 
-        SilentAutotest test3 = new SilentAutotest(getOriginalCommandLine());
+        SilentAutotest test3 = new SilentAutotest(originalCommandLine);
         arguments = new String[] { "-s", "-t", "standalone" };
         test3.setCommandLineArgs(arguments);
         test3.addAdditionalArguments();
-        test3.setVerifier(new StandaloneVerifier());
+        test3.setVerifier(new StandaloneVerifier(isVerbose));
         silentTestList.add(test3);
 
         return silentTestList;
@@ -147,14 +149,16 @@ public class InstallationDriver {
     private List<ConsoleAutotest> buildConsoleTests() throws IOException, DriverException {
         List<ConsoleAutotest> consoleTestList = new ArrayList<>();
         final String[] arguments;
-        if (getOriginalCommandLine().hasVerboseOption()) {
+        InstallerCommandLine originalCommandLine = getOriginalCommandLine();
+        boolean isVerbose = originalCommandLine.hasVerboseOption();
+        if (isVerbose) {
             arguments = new String[] { "-c", "-v" };
         } else {
             arguments = new String[] { "-c" };
         }
         // do NOT call addAdditionalArguments()
 
-        ConsoleAutotest test1 = new ConsoleAutotest(getOriginalCommandLine());
+        ConsoleAutotest test1 = new ConsoleAutotest(originalCommandLine);
         test1.setCommandLineArgs(arguments);
         test1.addAnswer("e"); // language
         test1.addAnswer("n"); // no read of license
@@ -165,10 +169,10 @@ public class InstallationDriver {
         addJavaAndOSAnswers(test1);
         test1.addAnswer("y"); // confirm copying
         test1.addAnswer("n"); // no readme
-        test1.setVerifier(new NormalVerifier());
+        test1.setVerifier(new NormalVerifier(isVerbose));
         consoleTestList.add(test1);
 
-        ConsoleAutotest test2 = new ConsoleAutotest(getOriginalCommandLine());
+        ConsoleAutotest test2 = new ConsoleAutotest(originalCommandLine);
         test2.setCommandLineArgs(arguments);
         test2.addAnswer("e"); // language
         test2.addAnswer("n"); // no read of license
@@ -187,10 +191,10 @@ public class InstallationDriver {
         addJavaAndOSAnswers(test2);
         test2.addAnswer("y"); // confirm copying
         test2.addAnswer("n"); // no readme
-        test2.setVerifier(new NormalVerifier());
+        test2.setVerifier(new NormalVerifier(isVerbose));
         consoleTestList.add(test2);
 
-        ConsoleAutotest test3 = new ConsoleAutotest(getOriginalCommandLine());
+        ConsoleAutotest test3 = new ConsoleAutotest(originalCommandLine);
         test3.setCommandLineArgs(arguments);
         test3.addAnswer("e"); // language
         test3.addAnswer("n"); // no read of license
@@ -200,11 +204,11 @@ public class InstallationDriver {
         addJavaAndOSAnswers(test3);
         test3.addAnswer("y"); // confirm copying
         test3.addAnswer("n"); // no readme
-        test3.setVerifier(new StandaloneVerifier());
+        test3.setVerifier(new StandaloneVerifier(isVerbose));
         consoleTestList.add(test3);
         
         // test for bug 1783960
-        ConsoleAutotest test4 = new ConsoleAutotest(getOriginalCommandLine());
+        ConsoleAutotest test4 = new ConsoleAutotest(originalCommandLine);
         test4.setCommandLineArgs(arguments);
         test4.addAnswer("e"); // language
         test4.addAnswer("n"); // no read of license
@@ -217,7 +221,7 @@ public class InstallationDriver {
         addJavaAndOSAnswers(test4);
         test4.addAnswer("y"); // confirm copying
         test4.addAnswer("n"); // no readme
-        test4.setVerifier(new NormalVerifier());
+        test4.setVerifier(new NormalVerifier(isVerbose));
         consoleTestList.add(test4);
 
         return consoleTestList;

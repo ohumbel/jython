@@ -23,6 +23,12 @@ public class NormalVerifier implements Verifier {
 
     private File _targetDir;
 
+    private final boolean verbose;
+
+    public NormalVerifier(boolean isVerbose) {
+        this.verbose = isVerbose;
+    }
+
     public void setTargetDir(File targetDir) {
         _targetDir = targetDir;
     }
@@ -41,18 +47,15 @@ public class NormalVerifier implements Verifier {
      * Will be overridden in subclass StandaloneVerifier
      * 
      * @return the command array to start jython with
-     * @throws DriverException
-     *             if there was a problem getting the target directory path
+     * @throws DriverException if there was a problem getting the target directory path
      */
     protected String[] getSimpleCommand() throws DriverException {
-        return new String[] {
-                Paths.get(BIN).resolve(JYTHON).toString(),
+        return new String[] { Paths.get(BIN).resolve(JYTHON).toString(),
                 _targetDir.toPath().resolve(AUTOTEST_PY).toString() };
     }
 
     /**
      * @return The directory where to create the shell script test command in.
-     * 
      * @throws DriverException
      */
     protected final File getShellScriptTestCommandDir() throws DriverException {
@@ -63,14 +66,15 @@ public class NormalVerifier implements Verifier {
      * Internal method verifying a jython-starting command by capturing the output
      * 
      * @param command
-     * 
      * @throws DriverException
      */
     private void verifyStart(String[] command) throws DriverException {
         ChildProcess p = new ChildProcess(command);
-        p.setDebug(true);
+        p.setDebug(verbose);
         p.setCWD(_targetDir.toPath());
-        System.err.println("Verify start: command=" + Arrays.toString(command) + ", cwd="  + p.getCWD());
+        if (verbose) {
+            System.out.println("Verify start: command=" + Arrays.toString(command) + ", cwd=" + p.getCWD());
+        }
         p.run();
         verifyError(p.getStderr());
         verifyOutput(p.getStdout());
@@ -79,8 +83,7 @@ public class NormalVerifier implements Verifier {
     /**
      * Will be overridden in subclass StandaloneVerifier
      * 
-     * @return <code>true</code> if the jython start shell script should be verified (using
-     *         different options)
+     * @return <code>true</code> if the jython start shell script should be verified (using different options)
      */
     protected boolean doShellScriptTests() {
         return true;
@@ -151,6 +154,8 @@ public class NormalVerifier implements Verifier {
     }
 
     private void feedback(String line) {
-        System.out.println("feedback " + line);
+        if (verbose) {
+            System.out.println("feedback " + line);
+        }
     }
 }

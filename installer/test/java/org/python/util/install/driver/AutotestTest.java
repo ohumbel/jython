@@ -1,11 +1,14 @@
 package org.python.util.install.driver;
 
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.BeforeEach;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.File;
 
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.python.util.install.InstallerCommandLine;
 
 class AutotestTest  {
@@ -55,7 +58,7 @@ class AutotestTest  {
 
     @Test
     void testVerify() throws Exception {
-        TestVerifier testVerifier = new TestVerifier();
+        TestVerifier testVerifier = new TestVerifier(false);
         _autotest.setVerifier(testVerifier);
         assertNotNull(_autotest.getVerifier());
         assertNotNull(_autotest.getVerifier().getTargetDir());
@@ -77,6 +80,10 @@ class AutotestTest  {
     }
 
     private static class TestVerifier extends NormalVerifier {
+        public TestVerifier(boolean isVerbose) {
+            super(isVerbose);
+        }
+
         public void verify() throws DriverException {
             throw new DriverException("test verification failure");
         }
