@@ -2,7 +2,6 @@ package org.python.util.install.driver;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
 import org.python.util.install.ConsoleInstaller;
@@ -11,9 +10,9 @@ import org.python.util.install.InstallerCommandLine;
 import org.python.util.install.JavaHomeHandler;
 
 public class InstallationDriver {
-    private SilentAutotest[] _silentTests;
-    private ConsoleAutotest[] _consoleTests;
-    private InstallerCommandLine _commandLine;
+    private final List<SilentAutotest> silentTests;
+    private final List<ConsoleAutotest> consoleTests;
+    private final InstallerCommandLine commandLine;
 
     /**
      * construct the driver
@@ -24,10 +23,10 @@ public class InstallationDriver {
      * @throws DriverException
      */
     public InstallationDriver(InstallerCommandLine commandLine) throws DriverException {
-        _commandLine = commandLine;
+        this.commandLine = commandLine;
         try {
-            buildSilentTests();
-            buildConsoleTests();
+            silentTests = buildSilentTests();
+            consoleTests = buildConsoleTests();
         } catch (IOException ioe) {
             throw new DriverException(ioe);
         }
@@ -41,12 +40,12 @@ public class InstallationDriver {
     public void drive() throws DriverException {
         try {
             // silent tests
-            for (int i = 0; i < _silentTests.length; i++) {
-                driveSilentTest(_silentTests[i]);
+            for (SilentAutotest silentTest : silentTests) {
+                driveSilentTest(silentTest);
             }
             // console tests
-            for (int i = 0; i < _consoleTests.length; i++) {
-                driveConsoleTest(_consoleTests[i]);
+            for (ConsoleAutotest consoleTest: consoleTests) {
+                driveConsoleTest(consoleTest);
             }
         } catch (IOException ioe) {
             throw new DriverException(ioe);
@@ -103,7 +102,7 @@ public class InstallationDriver {
      * @return the command line the autotest session was started with
      */
     private InstallerCommandLine getOriginalCommandLine() {
-        return _commandLine;
+        return commandLine;
     }
 
     /**
@@ -112,37 +111,31 @@ public class InstallationDriver {
      * @throws IOException
      * @throws DriverException
      */
-    private void buildSilentTests() throws IOException, DriverException {
-        List<SilentAutotest> silentTests = new ArrayList<SilentAutotest>(50);
+    private List<SilentAutotest> buildSilentTests() throws IOException, DriverException {
+        List<SilentAutotest> silentTestList = new ArrayList<>();
 
         SilentAutotest test1 = new SilentAutotest(getOriginalCommandLine());
         String[] arguments = new String[] { "-s" };
         test1.setCommandLineArgs(arguments);
         test1.addAdditionalArguments(); // this also adds target directory
         test1.setVerifier(new NormalVerifier());
-        silentTests.add(test1);
+        silentTestList.add(test1);
 
         SilentAutotest test2 = new SilentAutotest(getOriginalCommandLine());
         arguments = new String[] { "-s", "-t", "minimum" };
         test2.setCommandLineArgs(arguments);
         test2.addAdditionalArguments();
         test2.setVerifier(new NormalVerifier());
-        silentTests.add(test2);
+        silentTestList.add(test2);
 
         SilentAutotest test3 = new SilentAutotest(getOriginalCommandLine());
         arguments = new String[] { "-s", "-t", "standalone" };
         test3.setCommandLineArgs(arguments);
         test3.addAdditionalArguments();
         test3.setVerifier(new StandaloneVerifier());
-        silentTests.add(test3);
+        silentTestList.add(test3);
 
-        // build array
-        int size = silentTests.size();
-        _silentTests = new SilentAutotest[size];
-        Iterator<SilentAutotest> silentIterator = silentTests.iterator();
-        for (int i = 0; i < size; i++) {
-            _silentTests[i] = silentIterator.next();
-        }
+        return silentTestList;
     }
 
     /**
@@ -151,8 +144,8 @@ public class InstallationDriver {
      * @throws IOException
      * @throws DriverException
      */
-    private void buildConsoleTests() throws IOException, DriverException {
-        List<ConsoleAutotest> consoleTests = new ArrayList<ConsoleAutotest>(5);
+    private List<ConsoleAutotest> buildConsoleTests() throws IOException, DriverException {
+        List<ConsoleAutotest> consoleTestList = new ArrayList<>();
         final String[] arguments;
         if (getOriginalCommandLine().hasVerboseOption()) {
             arguments = new String[] { "-c", "-v" };
@@ -173,7 +166,7 @@ public class InstallationDriver {
         test1.addAnswer("y"); // confirm copying
         test1.addAnswer("n"); // no readme
         test1.setVerifier(new NormalVerifier());
-        consoleTests.add(test1);
+        consoleTestList.add(test1);
 
         ConsoleAutotest test2 = new ConsoleAutotest(getOriginalCommandLine());
         test2.setCommandLineArgs(arguments);
@@ -195,7 +188,7 @@ public class InstallationDriver {
         test2.addAnswer("y"); // confirm copying
         test2.addAnswer("n"); // no readme
         test2.setVerifier(new NormalVerifier());
-        consoleTests.add(test2);
+        consoleTestList.add(test2);
 
         ConsoleAutotest test3 = new ConsoleAutotest(getOriginalCommandLine());
         test3.setCommandLineArgs(arguments);
@@ -208,7 +201,7 @@ public class InstallationDriver {
         test3.addAnswer("y"); // confirm copying
         test3.addAnswer("n"); // no readme
         test3.setVerifier(new StandaloneVerifier());
-        consoleTests.add(test3);
+        consoleTestList.add(test3);
         
         // test for bug 1783960
         ConsoleAutotest test4 = new ConsoleAutotest(getOriginalCommandLine());
@@ -225,15 +218,9 @@ public class InstallationDriver {
         test4.addAnswer("y"); // confirm copying
         test4.addAnswer("n"); // no readme
         test4.setVerifier(new NormalVerifier());
-        consoleTests.add(test4);
-        
-        // build array
-        int size = consoleTests.size();
-        _consoleTests = new ConsoleAutotest[size];
-        Iterator<ConsoleAutotest> consoleIterator = consoleTests.iterator();
-        for (int i = 0; i < size; i++) {
-            _consoleTests[i] = consoleIterator.next();
-        }
+        consoleTestList.add(test4);
+
+        return consoleTestList;
     }
 
     private void addJavaAndOSAnswers(ConsoleAutotest test) {

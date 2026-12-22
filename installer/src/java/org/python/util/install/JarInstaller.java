@@ -87,61 +87,58 @@ public class JarInstaller {
             int threshold = numberOfEntries / numberOfIntervals + 1; // +1 = pessimistic
             boolean coreExclusionReported = false;
             // unzip
-            ZipInputStream zipInput = new ZipInputStream(new BufferedInputStream(new FileInputStream(_jarInfo.getJarFile()),
-                                                                                 BUFFER_SIZE));
-            ZipEntry zipEntry = zipInput.getNextEntry();
-            while (zipEntry != null) {
-                String zipEntryName = zipEntry.getName();
-                boolean exclude = false;
-                // handle exclusion of directories
-                Iterator<String> excludeDirsAsIterator = excludeDirs.iterator();
-                while (excludeDirsAsIterator.hasNext()) {
-                    if (zipEntryName.startsWith(excludeDirsAsIterator.next()
-                            + PATH_SEPARATOR)) {
+            try (ZipInputStream zipInput = new ZipInputStream(
+                            new BufferedInputStream(new FileInputStream(_jarInfo.getJarFile()), BUFFER_SIZE))) {
+                ZipEntry zipEntry = zipInput.getNextEntry();
+                while (zipEntry != null) {
+                    String zipEntryName = zipEntry.getName();
+                    boolean exclude = false;
+                    // handle exclusion of directories
+                    Iterator<String> excludeDirsAsIterator = excludeDirs.iterator();
+                    while (excludeDirsAsIterator.hasNext()) {
+                        if (zipEntryName.startsWith(excludeDirsAsIterator.next() + PATH_SEPARATOR)) {
+                            exclude = true;
+                        }
+                    }
+                    // exclude build.xml when not installing source
+                    if (!installationType.installSources() && zipEntryName.equals("build.xml")) {
                         exclude = true;
                     }
-                }
-                // exclude build.xml when not installing source
-                if (!installationType.installSources() && zipEntryName.equals("build.xml")) {
-                    exclude = true;
-                }
-                // handle exclusion of core Lib files
-                if (!exclude) {
-                    exclude = shouldExcludeFile(installationType,
-                                                coreLibFiles,
-                                                zipEntry,
-                                                zipEntryName);
-                    if (Installation.isVerbose() && !coreExclusionReported && exclude) {
-                        ConsoleInstaller.message("excluding some .py files, like " + zipEntryName);
-                        coreExclusionReported = true;
-                    }
-                }
-                if (exclude) {
-                    if (Installation.isVerbose() && zipEntry.isDirectory()) {
-                        ConsoleInstaller.message("excluding directory " + zipEntryName);
-                    }
-                } else {
-                    count++;
-                    if (count % threshold == 0) {
-                        percent = percent + _progressListener.getInterval();
-                        _progressListener.progressChanged(percent);
-                    }
-                    createDirectories(targetDirectory, zipEntryName);
-                    if (!zipEntry.isDirectory()) {
-                        File file = createFile(targetDirectory, zipEntryName);
-                        _progressListener.progressEntry(file.getAbsolutePath());
-                        FileOutputStream output = new FileOutputStream(file);
-                        byte[] buffer = new byte[BUFFER_SIZE];
-                        int len;
-                        while ((len = zipInput.read(buffer)) > 0) {
-                            output.write(buffer, 0, len);
+                    // handle exclusion of core Lib files
+                    if (!exclude) {
+                        exclude = shouldExcludeFile(installationType, coreLibFiles, zipEntry, zipEntryName);
+                        if (Installation.isVerbose() && !coreExclusionReported && exclude) {
+                            ConsoleInstaller.message("excluding some .py files, like " + zipEntryName);
+                            coreExclusionReported = true;
                         }
-                        output.close();
-                        file.setLastModified(zipEntry.getTime());
                     }
+                    if (exclude) {
+                        if (Installation.isVerbose() && zipEntry.isDirectory()) {
+                            ConsoleInstaller.message("excluding directory " + zipEntryName);
+                        }
+                    } else {
+                        count++;
+                        if (count % threshold == 0) {
+                            percent = percent + _progressListener.getInterval();
+                            _progressListener.progressChanged(percent);
+                        }
+                        createDirectories(targetDirectory, zipEntryName);
+                        if (!zipEntry.isDirectory()) {
+                            File file = createFile(targetDirectory, zipEntryName);
+                            _progressListener.progressEntry(file.getAbsolutePath());
+                            FileOutputStream output = new FileOutputStream(file);
+                            byte[] buffer = new byte[BUFFER_SIZE];
+                            int len;
+                            while ((len = zipInput.read(buffer)) > 0) {
+                                output.write(buffer, 0, len);
+                            }
+                            output.close();
+                            file.setLastModified(zipEntry.getTime());
+                        }
+                    }
+                    zipInput.closeEntry();
+                    zipEntry = zipInput.getNextEntry();
                 }
-                zipInput.closeEntry();
-                zipEntry = zipInput.getNextEntry();
             }
             if (!installationType.isStandalone()) {
                 // generate start scripts
@@ -164,7 +161,6 @@ public class JarInstaller {
                 _progressListener.progressChanged(90); // approx
                 packager.addFullDirectory(libDir);
                 packager.close();
-                // TODO:Oti move to FileHelper
                 StandalonePackager.emptyDirectory(targetDirectory, jythonJar);
             }
             // finish: inform listeners
