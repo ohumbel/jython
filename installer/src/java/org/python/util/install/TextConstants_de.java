@@ -25,7 +25,7 @@ public class TextConstants_de extends ListResourceBundle implements TextKeys, Un
         { DO_NOT_ACCEPT, "Nein, ich akzeptiere nicht" }, // license
         { EMPTY_TARGET_DIRECTORY, "Das Zielverzeichnis darf nicht leer sein" }, // error
         { ENGLISH, "Englisch" }, // language
-        { ENSUREPIP, "Installation von pip und setuptools" },
+        { ENSUREPIP, "pip und setuptools"}, // installation type
         { ERROR, "Fehler" }, // error
         { ERROR_ACCESS_JARFILE, "Problem beim Zugriff auf das jar File" }, // error
         { FINISH, "Beenden" }, // button

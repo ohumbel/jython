@@ -25,7 +25,7 @@ public class TextConstants extends ListResourceBundle implements TextKeys {
         { DOCUMENTATION, "Documentation" }, // installation type
         { EMPTY_TARGET_DIRECTORY, "Target directory must not be empty" }, // error
         { ENGLISH, "English" }, // language
-        { ENSUREPIP, "Install pip and setuptools"},
+        { ENSUREPIP, "pip and setuptools"}, // installation type
         { ERROR, "Error" }, // error
         { ERROR_ACCESS_JARFILE, "Error accessing jar file" }, // error
         { FINISH, "Finish" }, // button
