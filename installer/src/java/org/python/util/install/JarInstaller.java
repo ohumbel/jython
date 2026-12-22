@@ -201,25 +201,25 @@ public class JarInstaller {
     }
 
     private int approximateNumberOfEntries(InstallationType installationType) {
-        int numberOfEntries = 200; // core (minimum)
-        if (installationType.installLibraryModules()) {
-            if (installationType.isStandalone()) {
-                numberOfEntries += 450;
-            } else {
+        int numberOfEntries = 800; // core (minimum)
+        if (installationType.isStandalone()) {
+            numberOfEntries += 2200;
+        } else {
+            if (installationType.installLibraryModules()) {
                 numberOfEntries += 1300;
             }
-        }
-        if (installationType.installDemosAndExamples()) {
-            numberOfEntries += 70;
-        }
-        if (installationType.installDocumentation()) {
-            numberOfEntries += 500;
-        }
-        if (installationType.installSources()) {
-            numberOfEntries += 1000;
-        }
-        if (installationType.ensurepip()) {
-            numberOfEntries += 2000;
+            if (installationType.installDemosAndExamples()) {
+                numberOfEntries += 70;
+            }
+            if (installationType.installDocumentation()) {
+                numberOfEntries += 500;
+            }
+            if (installationType.installSources()) {
+                numberOfEntries += 1000;
+            }
+            if (installationType.ensurepip()) {
+                numberOfEntries += 2000;
+            }
         }
         return numberOfEntries;
     }
