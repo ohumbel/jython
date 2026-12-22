@@ -878,11 +878,6 @@ The text for an official release would continue like ...
             <zipfileset src="extlibs/jnr-ffi-2.3.7.jar"/>
             <zipfileset src="extlibs/jnr-netdb-1.2.0.jar"/>
             <zipfileset src="extlibs/jnr-posix-3.2.9.jar"/>
-            <zipfileset src="extlibs/xercesImpl-2.12.2.jar" excludes="META-INF/services/*, org/w3c/**"/>
-            <rule pattern="org.apache.xml.**" result="org.python.apache.xml.@1"/>
-            <rule pattern="org.apache.xerces.**" result="org.python.apache.xerces.@1"/>
-            <rule pattern="org.apache.wml.**" result="org.python.apache.wml.@1"/>
-            <rule pattern="org.apache.html.**" result="org.python.apache.html.@1"/>
             <!-- pack jline as is: jarjar cannot handle its FFM classes -->
             <zipfileset src="extlibs/jline-4.7.1.jar"/>
             <manifest>
@@ -1234,7 +1229,6 @@ The text for an official release would continue like ...
                 <exclude name="extlibs/opentest4j*.jar" />
                 <exclude name="extlibs/jakarta.servlet-api*.jar" />
                 <exclude name="extlibs/stringtemplate*.jar" />
-                <exclude name="extlibs/xerces*.jar" />
             </fileset>
             <manifest>
                 <attribute name="Main-Class" value="org.python.util.install.Installation" />
