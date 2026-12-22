@@ -206,7 +206,7 @@ public class JarInstaller {
             numberOfEntries += 2200;
         } else {
             if (installationType.installLibraryModules()) {
-                numberOfEntries += 1300;
+                numberOfEntries += 1800;
             }
             if (installationType.installDemosAndExamples()) {
                 numberOfEntries += 70;
