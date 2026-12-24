@@ -713,6 +713,7 @@ def test_resolveEntity():
     >>> from org.xml.sax.ext import *
     >>> from org.xml.sax.helpers import *
     >>> from java.io import ByteArrayInputStream
+    >>> from javax.xml.parsers import SAXParserFactory
 
     >>> xml = '''<!DOCTYPE doc
     ... [<!ENTITY entity SYSTEM "entity-file">
@@ -734,8 +735,9 @@ def test_resolveEntity():
     ...         return empty_source()
 
     >>> def main():
-    ...     sax_parser = "org.apache.xerces.parsers.SAXParser"
-    ...     reader = XMLReaderFactory.createXMLReader(sax_parser)
+    ...     factory = SAXParserFactory.newInstance()
+    ...     factory.setNamespaceAware(True)
+    ...     reader = factory.newSAXParser().getXMLReader()
     ...     entity_resolver2 = "http://xml.org/sax/features/use-entity-resolver2"
     ...     enabled = reader.getFeature(entity_resolver2)
     ...     print "Entity-Resolver2 enabled:", enabled
