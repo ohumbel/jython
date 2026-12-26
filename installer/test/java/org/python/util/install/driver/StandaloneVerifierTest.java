@@ -19,7 +19,7 @@ class StandaloneVerifierTest  {
 
     @BeforeEach
     void setUp() throws Exception {
-        _verifier = new StandaloneVerifier();
+        _verifier = new StandaloneVerifier(false);
         File targetDir = null;
         // have to install jython first in order to activate this test
         // targetDir = new File("C:/Temp/jython.autoinstall.root_54159_dir/006

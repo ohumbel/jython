@@ -18,7 +18,7 @@ class NormalVerifierTest  {
 
     @BeforeEach
     void setUp() throws Exception {
-        _verifier = new NormalVerifier();
+        _verifier = new NormalVerifier(false);
         // use a directory containing spaces as target directory
         File targetDir = createTargetDirectory();
         assertTrue(targetDir.exists());

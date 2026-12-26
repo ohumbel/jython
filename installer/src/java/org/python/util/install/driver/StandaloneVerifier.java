@@ -10,6 +10,10 @@ import org.python.util.install.JavaHomeHandler;
 
 public class StandaloneVerifier extends NormalVerifier {
 
+    public StandaloneVerifier(boolean isVerbose) {
+        super(isVerbose);
+    }
+
     public void verify() throws DriverException {
         // make sure only JYTHON_JAR is in the target directory
         if (getTargetDir().listFiles().length > 1) {
