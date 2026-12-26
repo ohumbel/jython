@@ -43,12 +43,8 @@ from java.io import ByteArrayInputStream
 from java.lang import String, StringBuilder
 from org.xml.sax import InputSource
 from org.xml.sax import SAXNotRecognizedException, SAXParseException
-from org.xml.sax.helpers import XMLReaderFactory
 from org.xml.sax.ext import DefaultHandler2
-
-# Xerces
-_mangled_xerces_parser_name = "org.python.apache.xerces.parsers.SAXParser"
-_xerces_parser_name = "org.apache.xerces.parsers.SAXParser"
+from javax.xml.parsers import SAXParserFactory
 
 
 # @expat args registry
@@ -85,10 +81,9 @@ class XMLParser(object):
             raise TypeError(error)
 
         # See http://bugs.jython.org/issue1537
-        try:
-            self._reader = XMLReaderFactory.createXMLReader(_mangled_xerces_parser_name)
-        except:
-            self._reader = XMLReaderFactory.createXMLReader(_xerces_parser_name)
+        factory = SAXParserFactory.newInstance()
+        factory.setNamespaceAware(self.namespace_separator is not None)
+        self._reader = factory.newSAXParser().getXMLReader()
 
         if self.namespace_separator is None:
             try:

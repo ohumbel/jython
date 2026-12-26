@@ -103,8 +103,7 @@ class VersionMatchingAntTaskTest {
                         "netty-transport-native-unix-common-4.2.22.Final.jar", //
                         "ojdbc8-23.26.4.0.0.jar", //
                         "opentest4j-1.3.0.jar", //
-                        "postgresql-42.7.13.jar", //
-                        "xercesImpl-2.12.2.jar");
+                        "postgresql-42.7.13.jar");
         Set<String> antArtefacts = task.parseAntArtefacts();
         assertEquals(expectedAntArtefacts, antArtefacts);
     }

@@ -1,6 +1,7 @@
-# xml.etree test.  This file contains enough tests to make sure that
-# all included components work as they should.  For a more extensive
-# test suite, see the selftest script in the ElementTree distribution.
+# xml.etree test.
+
+# This file contains enough tests to make sure that all included components work as they should.
+# For a more extensive test suite, see the selftest script in the ElementTree distribution.
 
 import doctest
 import sys
