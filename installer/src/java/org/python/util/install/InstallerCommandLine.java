@@ -39,7 +39,7 @@ public class InstallerCommandLine {
     private static final String AUTOTEST_SHORT = "A";
     private static final String AUTOTEST_LONG = "autotest";
     private static final String AUTOTEST_DESC = "automatic stress tests for the installer\n"
-            + "most of the other options are ignored\n" + "allowed additional options: '" + VERBOSE_LONG;
+                    + "most of the other options are ignored\n" + "allowed additional options: '" + VERBOSE_LONG + "'";
 
     private static final String DIRECTORY_SHORT = "d";
     private static final String DIRECTORY_LONG = "directory";
@@ -104,9 +104,7 @@ public class InstallerCommandLine {
             + "{0} -" + SILENT_SHORT + " -" + DIRECTORY_SHORT + " targetDirectory -" + TYPE_SHORT + " " + TYPE_STANDARD
             + " -" + EXCLUDE_SHORT + " " + INEXCLUDE_DEMOS_AND_EXAMPLES + " " + INEXCLUDE_DOCUMENTATION
             + " -" + INCLUDE_SHORT + " " + INEXCLUDE_SOURCES
-            + "\n\nexample of an autotest installation into temporary directories:{0} -" + AUTOTEST_SHORT
-            + "\n\t(uses java.awt.Robot; make sure you do NOT touch mouse NOR keyboard"
-            + "\n\t after hitting enter/return!)";
+                    + "\n\nexample of an autotest installation into temporary directories:{0} -" + AUTOTEST_SHORT;
 
     private String[] _args;
     private Options _options;

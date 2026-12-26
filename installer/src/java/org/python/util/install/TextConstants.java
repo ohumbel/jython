@@ -25,7 +25,7 @@ public class TextConstants extends ListResourceBundle implements TextKeys {
         { DOCUMENTATION, "Documentation" }, // installation type
         { EMPTY_TARGET_DIRECTORY, "Target directory must not be empty" }, // error
         { ENGLISH, "English" }, // language
-        { ENSUREPIP, "Install pip and setuptools"},
+        { ENSUREPIP, "pip and setuptools"}, // installation type
         { ERROR, "Error" }, // error
         { ERROR_ACCESS_JARFILE, "Error accessing jar file" }, // error
         { FINISH, "Finish" }, // button
@@ -125,7 +125,7 @@ public class TextConstants extends ListResourceBundle implements TextKeys {
         { C_SELECT_LANGUAGE, "Please select your language" }, // language
         { C_SILENT_INSTALLATION, "Performing silent installation" }, // installation mode
         { C_STANDALONE, "Standalone (a single, executable .jar)" }, //installation mode
-        { C_STANDARD, "Standard (core, library modules, demos and examples, documentation)" }, // installation type
+        { C_STANDARD, "Standard (core, library modules, demos and examples, documentation, ensurepip)" }, // installation type
         { C_SUCCESS, "You successfully installed Jython {0} to directory {1}." }, // success
         { C_SUMMARY, "Summary:" }, // summary
         { C_TO_CURRENT_JAVA, "Warning: switching back to current JDK due to error: {0}." }, // warning
