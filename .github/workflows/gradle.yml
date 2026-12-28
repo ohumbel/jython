@@ -15,9 +15,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      issues: write
-      pull-requests: write
-      checks: write
 
     steps:
     - uses: actions/checkout@v7
@@ -34,13 +31,3 @@ jobs:
 
     - name: Build with Gradle Wrapper
       run: ./gradlew build
-
-    # Remember: gradle builds into build2
-    - name: Publish Test Results
-      uses: EnricoMi/publish-unit-test-result-action@v2
-      if: always()
-      with:
-        check_name: "Gradle Test Results"
-        files: |
-          build2/test-results/**/*.xml
-
