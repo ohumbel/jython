@@ -3,7 +3,11 @@
 
 name: codespell
 
-on: [pull_request, push]
+on:
+  push:
+    branches: [ "develop" ]
+  pull_request:
+    branches: [ "develop" ]
 
 permissions:
   contents: read
